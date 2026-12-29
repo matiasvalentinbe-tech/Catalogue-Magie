@@ -31,6 +31,13 @@ jobs:
           name: site-actuel
       - id: pages
         uses: actions/deploy-pages@v4
+        continue-on-error: true
+        with:
+          artifact_name: site-actuel
+      - if: steps.pages.outcome == 'failure'
+        run: sleep 90
+      - if: steps.pages.outcome == 'failure'
+        uses: actions/deploy-pages@v4
         with:
           artifact_name: site-actuel
   # puis le robot lit les boutiques et met le site à jour
@@ -67,6 +74,13 @@ jobs:
           path: _site
           name: site-a-jour
       - id: pages
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+        with:
+          artifact_name: site-a-jour
+      - if: steps.pages.outcome == 'failure'
+        run: sleep 90
+      - if: steps.pages.outcome == 'failure'
         uses: actions/deploy-pages@v4
         with:
           artifact_name: site-a-jour
