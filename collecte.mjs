@@ -131,13 +131,13 @@ async function appel(b,chemin){
   }catch(e){if(e.stop||i===3)throw e;await dors(PAUSE*2**(i+1))}finally{clearTimeout(h)}
  }}
 // respecte robots.txt : arrêt si le chemin est interdit à tous les robots
-async function permis(b,chemin){
+async function permis(b,chemin,essai=0){
  try{const r=await fetch((test?`${test}/${b.p}`:b.base)+'/robots.txt',{headers:{'user-agent':AGENT}});if(!r.ok)return r.status<500;
   let tous=false,suite=false;const regles=[];for(const l of (await r.text()).split('\n')){const m=l.replace(/#.*/,'').match(/^\s*([a-z-]+)\s*:\s*(.*?)\s*$/i);if(!m)continue;const k=m[1].toLowerCase();
    if(k==='user-agent'){tous=(suite&&tous)||m[2]==='*';suite=true}else{suite=false;if(tous&&(k==='disallow'||k==='allow')&&m[2])regles.push([k,m[2]])}}
   const ok=v=>new RegExp('^'+v.replace(/[.+?^{}()|[\]\\]/g,'\\$&').replace(/\*/g,'.*').replace(/\\?\$$/,'$')).test(chemin);
   const m=regles.filter(x=>ok(x[1])).sort((a,b)=>b[1].length-a[1].length||(a[0]==='allow'?-1:1))[0];return !m||m[0]==='allow';
- }catch{return false}}
+ }catch{if(essai<3){await dors(test?5:20000*(essai+1));return permis(b,chemin,essai+1)}return false}}
 async function pageHtml(b,chemin){
  for(let i=0;i<4;i++){const c=new AbortController(),h=setTimeout(()=>c.abort(),45000);
   try{const r=await fetch((test?`${test}/${b.p}`:b.base)+chemin,{headers:{'user-agent':AGENT,accept:'text/html'},signal:c.signal});
@@ -151,7 +151,7 @@ function blocs(b,html){
  const r=new RegExp(`href=["']${b.lien.source}[^"']*["']`,'gi'),pos=[];let m;while(m=r.exec(html)){const d=html.lastIndexOf('<',m.index);if(!pos.length||pos.at(-1)[1]!==m[1])pos.push([d,m[1]])}
  return pos.map(([d,l],i)=>{const h=html.slice(d,Math.min(pos[i+1]?.[0]??html.length,d+6000)),noms=[];
   for(const a of h.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi))if(b.lien.test(a[1])&&a[1].includes(l)){const t=texte(a[2]);if(t)noms.push(t)}
-  const tt=texte(h.replace(/<\/?(del|s|strike)\b[^>]*>/gi,' ')).replace(/&euro;|&#8364;/g,'€'),pm=[...tt.matchAll(b.p==='g'?/(?<![\d.,])(\d+(?:[.,]\d{1,2})?)\s*€/g:/(?<![\d.,])(\d{1,3}(?: \d{3})+(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?)\s*€/g)],
+  const tt=texte(h.replace(/<[^>]*>/g,' ')).replace(/&euro;|&#8364;/g,'€'),pm=[...tt.matchAll(b.p==='g'?/(?<![\d.,])(\d+(?:[.,]\d{1,2})?)\s*€/g:/(?<![\d.,])(\d{1,3}(?: \d{3})+(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?)\s*€/g)],
    px=pm.filter(x=>x.index-pm[0].index<40).map(x=>+x[1].replace(/ /g,'').replace(',','.')).filter(x=>x>0); // le prix, et l'ancien prix juste à côté
   const im=[...h.matchAll(/<img\b[^>]*?\b(?:data-src|src)=["']([^"']+)["']/gi)].map(x=>x[1]).find(x=>/images\/prod(uits)?\//.test(x));
   const cr=b.p==='g'?texte(h.match(/<a\b[^>]*href=["'][^"']*\/?m\d+_[^"']*["'][^>]*>([\s\S]*?)<\/a>/i)?.[1]).replace(/^\(|\)$/g,''):'';
