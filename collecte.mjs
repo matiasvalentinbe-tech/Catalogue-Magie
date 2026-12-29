@@ -211,7 +211,7 @@ for(const b of BOUTIQUES){
    if(d){if(x.le)dates[d.lien]=x.le;if(AV.date&&!AV.ancien)bouge(d.lien,AV.prix?.[d.lien]??d.prix,x.prix);if(Math.abs(x.prix-d.prix)>.004)prix[d.lien]=x.prix;else delete prix[d.lien];const r=x.o.includes('r');ep.delete(d.lien);di.delete(d.lien);if(r&&!d.o.includes('r'))ep.add(d.lien);if(!r&&d.o.includes('r'))di.add(d.lien);continue}
    const cat=classe(x.nom,x.rayons+' '+(/(dvd|download|book|livre)(-|$)/.test(x.lien)?'dvd':''),x.fiche);if(!cat||!TOURS[cat]||!x.nom)continue;const anc=vus.get(x.lien);const fa=famille(x);if(fam.has(fa))continue;fam.add(fa);if(!anc)neufs++;else if(!AV.ancien)bouge(x.lien,anc[3],x.prix);
    
-   lignes.set(x.lien,[cat,x.nom,x.crea,x.prix,x.lien,x.o,x.le||anc?.[6]||(avant.length||x.nv?jour:'2020-01-01'),...devine(cat,x.nom,x.fiche)])}
+   lignes.set(x.lien,[cat,x.nom,x.crea,x.prix,x.lien,x.o,x.le||anc?.[6]||((b.type==='html'?x.nv:avant.length)?jour:'2020-01-01'),...devine(cat,x.nom,x.fiche)])}
   if(b.partiel)for(const l of avant)if(!lignes.has(l[4]))lignes.set(l[4],l);
   rapport.push(`${b.nom} : ${l.length} articles lus, ${neufs} ajoutés`);
  }catch(e){for(const l of avant)lignes.set(l[4],l);rapport.push(`${b.nom} : échec (${e.message}), anciennes données gardées`)}
