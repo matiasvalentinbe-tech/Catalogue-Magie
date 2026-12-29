@@ -19,10 +19,11 @@ const LIMITE=+(process.env.MINUTES_PAR_BOUTIQUE||9)*60000,tard=b=>Date.now()-(b.
 const dors=ms=>new Promise(r=>setTimeout(r,ms));
 const lis=(f,v)=>{try{return new Function(fs.readFileSync(f,'utf8')+`;return typeof ${v}==='undefined'?{}:${v}`)()}catch{return {}}};
 const TOURS=lis('tours.js','TOURS'),MAJ=lis('semaine.js','MAJ'),AV=lis('auto.js','AUTO');
+if(AV.v!==2){AV.prix={};AV.baisses={};AV.ancien=true}          // premier passage : prix en dollars, à oublier
 const jour=new Date().toISOString().slice(0,10);
 const cle=u=>/^[cmpn]:/.test(u)?'n:'+u.slice(2):/^t:/.test(u)?'t:'+u.split('/').pop():/^g:tour-magie_\d+_/.test(u)?u.match(/^g:tour-magie_\d+/)[0]:u;
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-const texte=s=>String(s??'').replace(/<[^>]*>/g,'').replace(/&#(\d+);/g,(_,n)=>String.fromCodePoint(+n)).replace(/&#x([0-9a-f]+);/gi,(_,n)=>String.fromCodePoint(parseInt(n,16))).replace(/&(amp|quot|lt|gt|nbsp|apos);/g,(_,n)=>({amp:'&',quot:'"',lt:'<',gt:'>',nbsp:' ',apos:"'"}[n])).replace(/[\r\n|`\\]|\$\{/g,' ').replace(/\s+/g,' ').trim();
+const texte=s=>String(s??'').replace(/<[^>]*>/g,'').replace(/&#(\d+);/g,(_,n)=>String.fromCodePoint(+n)).replace(/&#x([0-9a-f]+);/gi,(_,n)=>String.fromCodePoint(parseInt(n,16))).replace(/&(amp|quot|lt|gt|nbsp|apos|rsquo|lsquo|ldquo|rdquo|ndash|mdash|hellip|eacute|egrave|ecirc|agrave|acirc|ccedil|ocirc|ugrave|icirc|euro|reg|trade);/gi,(_,n)=>({amp:'&',quot:'"',lt:'<',gt:'>',nbsp:' ',apos:"'",rsquo:"'",lsquo:"'",ldquo:'"',rdquo:'"',ndash:'–',mdash:'–',hellip:'…',eacute:'é',egrave:'è',ecirc:'ê',agrave:'à',acirc:'â',ccedil:'ç',ocirc:'ô',ugrave:'ù',icirc:'î',euro:'€',reg:'',trade:''}[n.toLowerCase()])).replace(/[\r\n|`\\]|\$\{/g,' ').replace(/\s+/g,' ').trim();
 // catégorie d'après les mots du nom et les rayons de la boutique ; la première règle gagne
 const REGLES=[
  [null,/puzzle|jigsaw|congres|full pass|t ?shirt|\bmug\b|gift ?card|carte cadeau|bon d achat|poster|stage de magie|casse tete|\bdoves?\b|colombe|rabbit box|farces?\b|\bgag\b|\bprank|shock(ing)? (pen|lighter|slot)|whoopee|fart|coffret|starter|magic set\b|beginner|debutant|mallette de \d|\d+ tours\b/],
@@ -46,10 +47,18 @@ const REGLES=[
  ['Cartes',/\bcards?\b|\bcartes?\b|deck|bicycle|\baces?\b|monte|poker|gaff|kings?\b|queens?\b|triumph|acaan|joker/],
  ['Scène et salon',/stage|scene|salon|parlor|parlour|production|appearing|cane\b|canne|wand|baguette|die box|jumbo|flower|fleur/],
  ['Close-up',/./]];
-const classe=(nom,rayons)=>{const a=' '+norm(nom).replace(/[^a-z0-9]+/g,' ')+' ',b=' '+norm(rayons).replace(/[^a-z0-9]+/g,' ')+' ';
- const x=REGLES.find(([c,r])=>c!=='Close-up'&&r.test(a))||REGLES.find(([,r])=>r.test(b));return x[0]};
+const classe=(nom,rayons,fiche='')=>{const a=' '+norm(nom).replace(/[^a-z0-9]+/g,' ')+' ',b=' '+norm(rayons).replace(/[^a-z0-9]+/g,' ')+' ';
+ const x=REGLES.find(([c,r])=>c!=='Close-up'&&r.test(a))||REGLES.find(([,r])=>r.test(b));if(x[0]!=='Close-up')return x[0];
+ // rien dans le nom ni le rayon : on compte les mots de la fiche
+ const f=norm(texte(fiche)).replace(/[^a-z0-9]+/g,' '),n=r=>(f.match(r)||[]).length,v=[['Cartes',n(/\b(cards?|cartes?|decks?)\b/g)],['Pièces',n(/\b(coins?|pieces?|half dollars?)\b/g)],['Mentalisme',n(/\b(mentalis\w+|predict\w*|predictions?|thought|thinking|pensee|mind)\b/g)],['Cordes et foulards',n(/\b(ropes?|cordes?|silks?|foulards?)\b/g)],['Livres et vidéos',n(/\b(dvd|pages|chapters?|chapitres?|minutes)\b/g)]].sort((a,b)=>b[1]-a[1])[0];
+ return v[1]>=2?v[0]:'Close-up'};
 // effet probable : phrase écrite pour ce catalogue, choisie d'après les mots de la fiche (deux mentions, ou une dans le nom)
 const CARTE=/^(Cartes|Mentalisme)$/,EFFETS=[
+ [/^Cartes$/,/invisible deck|jeu invisible/,'La carte nommée est la seule retournée dans le jeu.'],
+ [/^Cartes$/,/svengali|jeu radio/,'La carte choisie se retrouve partout dans le jeu.'],
+ [/^Cartes$/,/acrobatic|oil (and|et|&)? ?water|huile/,'Cartes rouges et noires se séparent toutes seules.'],
+ [/^Cartes$/,/\baces?\b|\bas\b/,'Les quatre as se retrouvent ou se rejoignent de façon impossible.'],
+ [/^Cartes$/,/levitat|float|flott/,'Une carte flotte ou bouge sans être touchée.'],
  [/^Cartes$/,/triumph/,'Des cartes mélangées à l\'endroit et à l\'envers se remettent en ordre, sauf la carte choisie.'],
  [/^Cartes$/,/monte|bonneteau/,'Le spectateur suit une carte et ne la retrouve jamais.'],
  [/^Cartes$/,/sandwich/,'La carte choisie se retrouve prise entre deux autres.'],
@@ -59,6 +68,7 @@ const CARTE=/^(Cartes|Mentalisme)$/,EFFETS=[
  [/^Cartes$/,/wallet|portefeuille|impossible location/,'La carte signée se retrouve dans un endroit impossible.'],
  [CARTE,/acaan|any card at any number/,'La carte nommée se trouve à la place nommée.'],
  [/^Cartes$/,/colou?r chang|change (de couleur|visuel)|transform|morph/,'Une carte se transforme sous les yeux du public.'],
+ [/^Cartes$/,/signed|signee/,'La carte signée réapparaît là où personne ne l\'attend.'],
  [/^Cartes$/,/vanish|dispar/,'Une carte ou un jeu disparaît, puis revient.'],
  [/^Mentalisme$/,/book ?test/,'Le magicien devine un mot choisi dans un livre.'],
  [/^Mentalisme$/,/drawing|dessin/,'Le magicien reproduit un dessin fait en secret.'],
@@ -105,15 +115,15 @@ function devine(cat,nom,fiche){const a=net(nom),b=net(fiche),nb=r=>(b.match(new 
 // une seule entrée quand seule la couleur ou la taille change
 const famille=x=>net(x.nom).replace(/ (red|blue|black|white|green|yellow|gold|silver|rouge|bleue?|noire?|blanc|blanche|verte?|jaune|or|argent|small|medium|large|petit|grand|moyen|modele|\d+ ?(cm|mm|inch))(?= )/g,'').trim()+'|'+norm(x.crea);
 // « Nom by Créateur » ou « Nom – Créateur »
-function decoupe(t,vendeur=''){t=texte(t).replace(/\s*\|\s*/g,' ').replace(/\s*\((gimmicks?|dvd|with|avec)[^)]*\)/gi,'').replace(/\s[-–]\s*(trick|dvd|book)\s*$/i,'');
+function decoupe(t,vendeur=''){t=texte(t).replace(/\s*\|\s*/g,' ').replace(/\s*[-–]?\s*\b(mixed media|video|ebook|instant)?\s*downloads?\b/gi,'').replace(/\s[-–]\s*$/,'').replace(/\s*\((gimmicks?|dvd|with|avec)[^)]*\)/gi,'').replace(/\s[-–]\s*(trick|dvd|book)\s*$/i,'');
  let m=t.match(/^(.+?)\s+by\s+(.+)$/i)||t.match(/^(.+)\s[–—]\s(.+)$/);
  let nom=m?m[1]:t,crea=m?m[2]:/^(-|magic dream|murphy'?s magic|penguin magic|divers)?$/i.test(vendeur)?'':vendeur;
- return [nom.trim().slice(0,110),crea.replace(/\s[-–]\s.*$/,'').trim().slice(0,60)]}
+ return [nom.trim().slice(0,110),texte(crea).replace(/\s[-–]\s.*$/,'').trim().slice(0,60)]}
 async function appel(b,chemin){
  const url=(test?`${test}/${b.p}`:b.base)+chemin;
  for(let i=0;i<4;i++){
   const c=new AbortController(),h=setTimeout(()=>c.abort(),60000);
-  try{const r=await fetch(url,{headers:{'user-agent':AGENT,accept:'application/json'},signal:c.signal});
+  try{const r=await fetch(url,{headers:{'user-agent':AGENT,accept:'application/json','accept-language':'fr-BE,fr;q=0.9',...(b.type==='shopify'?{cookie:'localization=FR; cart_currency=EUR'}:{})},signal:c.signal});
    if(r.ok)return {j:await r.json(),t:+r.headers.get('x-wp-totalpages')||0};
    if([401,403,404].includes(r.status))throw Object.assign(new Error('refus '+r.status),{stop:true});
    throw new Error('réponse '+r.status);
@@ -187,11 +197,15 @@ const dates={...AV.dates},images={...AV.images},rapport=[];let reussites=0;
 for(const b of BOUTIQUES){
  const avant=[...vus.values()].filter(l=>l[4][0]===b.p);
  try{b.debut=Date.now();const l=await collecte(b);if(b.type!=='html'&&!b.partiel&&l.length<Math.max(1,avant.length*.5))throw new Error(`seulement ${l.length} articles, anciennes données gardées`);
+  // contrôle de la monnaie : une boutique peut convertir ses prix selon le pays du robot
+  const rap=l.map(x=>{const d=base.get(cle(x.lien));return d&&d.prix>5?x.prix/d.prix:0}).filter(Boolean).sort((x,y)=>x-y),med=rap.length>=30?rap[rap.length>>1]:1;
+  if(Math.abs(med-1)>.02){const exact=rap.filter(x=>Math.abs(x/med-1)<.004).length/rap.length;if(exact<.4)throw new Error('prix incohérents, anciennes données gardées');
+   console.log(`${b.nom} : prix reçus dans une autre monnaie, ramenés en euros (rapport ${med.toFixed(4)})`);for(const x of l)x.prix=Math.round(x.prix/med*10)/10}
   let neufs=0;reussites++;const fam=new Set();
   for(const x of l){const k=cle(x.lien),d=base.get(k);
    if(x.img)images[k]=x.img;
-   if(d){if(x.le)dates[d.lien]=x.le;if(AV.date)bouge(d.lien,AV.prix?.[d.lien]??d.prix,x.prix);if(Math.abs(x.prix-d.prix)>.004)prix[d.lien]=x.prix;else delete prix[d.lien];const r=x.o.includes('r');ep.delete(d.lien);di.delete(d.lien);if(r&&!d.o.includes('r'))ep.add(d.lien);if(!r&&d.o.includes('r'))di.add(d.lien);continue}
-   const cat=classe(x.nom,x.rayons);if(!cat||!TOURS[cat]||!x.nom)continue;const anc=vus.get(x.lien);const fa=famille(x);if(fam.has(fa))continue;fam.add(fa);if(!anc)neufs++;else bouge(x.lien,anc[3],x.prix);
+   if(d){if(x.le)dates[d.lien]=x.le;if(AV.date&&!AV.ancien)bouge(d.lien,AV.prix?.[d.lien]??d.prix,x.prix);if(Math.abs(x.prix-d.prix)>.004)prix[d.lien]=x.prix;else delete prix[d.lien];const r=x.o.includes('r');ep.delete(d.lien);di.delete(d.lien);if(r&&!d.o.includes('r'))ep.add(d.lien);if(!r&&d.o.includes('r'))di.add(d.lien);continue}
+   const cat=classe(x.nom,x.rayons+' '+(/(dvd|download|book|livre)(-|$)/.test(x.lien)?'dvd':''),x.fiche);if(!cat||!TOURS[cat]||!x.nom)continue;const anc=vus.get(x.lien);const fa=famille(x);if(fam.has(fa))continue;fam.add(fa);if(!anc)neufs++;else if(!AV.ancien)bouge(x.lien,anc[3],x.prix);
    
    lignes.set(x.lien,[cat,x.nom,x.crea,x.prix,x.lien,x.o,x.le||anc?.[6]||(avant.length||x.nv?jour:'2020-01-01'),...devine(cat,x.nom,x.fiche)])}
   if(b.partiel)for(const l of avant)if(!lignes.has(l[4]))lignes.set(l[4],l);
@@ -201,5 +215,5 @@ for(const b of BOUTIQUES){
 console.log(rapport.join('\n'));
 if(process.env.GITHUB_STEP_SUMMARY)fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,rapport.map(l=>'- '+l).join('\n')+'\n');
 if(!reussites){console.error('Aucune boutique lue : rien n\'est modifié.');process.exit(1)}
-const J=JSON.stringify,s=`// Écrit par collecte.mjs. Ne pas modifier à la main.\n// lignes : [catégorie, nom, créateur ou marque, prix, lien, options, date, effet probable, niveau, angle]\nconst AUTO={\n"date":${J(jour)},\n"prix":${J(prix)},\n"epuises":${J([...ep])},\n"disponibles":${J([...di])},\n"baisses":${J(baisses)},\n"dates":${J(dates)},\n"images":${J(images)},\n"lignes":[\n${[...lignes.values()].map(l=>J(l)).join(',\n')}\n]};\n`;
+const J=JSON.stringify,s=`// Écrit par collecte.mjs. Ne pas modifier à la main.\n// lignes : [catégorie, nom, créateur ou marque, prix, lien, options, date, effet probable, niveau, angle]\nconst AUTO={\n"v":2,\n"date":${J(jour)},\n"prix":${J(prix)},\n"epuises":${J([...ep])},\n"disponibles":${J([...di])},\n"baisses":${J(baisses)},\n"dates":${J(dates)},\n"images":${J(images)},\n"lignes":[\n${[...lignes.values()].map(l=>J(l)).join(',\n')}\n]};\n`;
 fs.writeFileSync('auto.js.tmp',s);fs.renameSync('auto.js.tmp','auto.js');console.log(lignes.size+' articles ajoutés au catalogue de base');
