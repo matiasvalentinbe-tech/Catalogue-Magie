@@ -48,7 +48,7 @@ const REGLES=[
  ['Scène et salon',/stage|scene|salon|parlor|parlour|production|appearing|cane\b|canne|wand|baguette|die box|jumbo|flower|fleur/],
  ['Close-up',/./]];
 const classe=(nom,rayons,fiche='')=>{const a=' '+norm(nom).replace(/[^a-z0-9]+/g,' ')+' ',b=' '+norm(rayons).replace(/[^a-z0-9]+/g,' ')+' ';
- const x=REGLES.find(([c,r])=>c!=='Close-up'&&r.test(a))||REGLES.find(([,r])=>r.test(b));if(x[0]!=='Close-up')return x[0];
+ const x=REGLES.find(([c,r])=>c!=='Close-up'&&r.test(a))||REGLES.find(([,r])=>r.test(b));if(x[0]==='Cartes'&&/ (cartes collection|collection cartes) /.test(b)&&!/ (tour|routine|gimmick) /.test(a))return 'Jeux marqués et de collection';if(x[0]!=='Close-up')return x[0];
  // rien dans le nom ni le rayon : on compte les mots de la fiche
  const f=norm(texte(fiche)).replace(/[^a-z0-9]+/g,' '),n=r=>(f.match(r)||[]).length,v=[['Cartes',n(/\b(cards?|cartes?|decks?)\b/g)],['Pièces',n(/\b(coins?|pieces?|half dollars?)\b/g)],['Mentalisme',n(/\b(mentalis\w+|predict\w*|predictions?|thought|thinking|pensee|mind)\b/g)],['Cordes et foulards',n(/\b(ropes?|cordes?|silks?|foulards?)\b/g)],['Livres et vidéos',n(/\b(dvd|pages|chapters?|chapitres?|minutes)\b/g)]].sort((a,b)=>b[1]-a[1])[0];
  return v[1]>=2?v[0]:'Close-up'};
@@ -139,19 +139,20 @@ async function permis(b,chemin){
   const m=regles.filter(x=>ok(x[1])).sort((a,b)=>b[1].length-a[1].length||(a[0]==='allow'?-1:1))[0];return !m||m[0]==='allow';
  }catch{return false}}
 async function pageHtml(b,chemin){
- for(let i=0;i<3;i++){const c=new AbortController(),h=setTimeout(()=>c.abort(),45000);
+ for(let i=0;i<4;i++){const c=new AbortController(),h=setTimeout(()=>c.abort(),45000);
   try{const r=await fetch((test?`${test}/${b.p}`:b.base)+chemin,{headers:{'user-agent':AGENT,accept:'text/html'},signal:c.signal});
    if(!r.ok)throw Object.assign(new Error('refus '+r.status),{stop:r.status<500&&r.status!==429});
    const o=Buffer.from(await r.arrayBuffer()),cs=(r.headers.get('content-type')||'').match(/charset=([\w-]+)/i)?.[1]||o.toString('latin1').match(/<meta[^>]+charset=["']?([\w-]+)/i)?.[1]||'utf-8';
    return new TextDecoder(cs).decode(o);
-  }catch(e){if(e.stop||i===2)throw e;await dors(5000*(i+1))}finally{clearTimeout(h)}}}
+  }catch(e){if(e.stop||i===3)throw e;await dors(test?5:15000*(i+1))}finally{clearTimeout(h)}}}
 // lit une page de liste : un bloc va du premier lien d'un produit jusqu'au produit suivant
 function blocs(b,html){
  html=html.replace(/<(script|style|noscript)\b[\s\S]*?<\/\1>|<!--[\s\S]*?-->/gi,' ');
  const r=new RegExp(`href=["']${b.lien.source}[^"']*["']`,'gi'),pos=[];let m;while(m=r.exec(html)){const d=html.lastIndexOf('<',m.index);if(!pos.length||pos.at(-1)[1]!==m[1])pos.push([d,m[1]])}
  return pos.map(([d,l],i)=>{const h=html.slice(d,Math.min(pos[i+1]?.[0]??html.length,d+6000)),noms=[];
   for(const a of h.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi))if(b.lien.test(a[1])&&a[1].includes(l)){const t=texte(a[2]);if(t)noms.push(t)}
-  const tt=texte(h.replace(/<\/?(del|s|strike)\b[^>]*>/gi,' ')).replace(/&euro;|&#8364;/g,'€'),px=[...tt.matchAll(/(?<![\d.,])(\d{1,3}(?: \d{3})+(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?)\s*€/g)].map(x=>+x[1].replace(/ /g,'').replace(',','.')).filter(x=>x>0);
+  const tt=texte(h.replace(/<\/?(del|s|strike)\b[^>]*>/gi,' ')).replace(/&euro;|&#8364;/g,'€'),pm=[...tt.matchAll(b.p==='g'?/(?<![\d.,])(\d+(?:[.,]\d{1,2})?)\s*€/g:/(?<![\d.,])(\d{1,3}(?: \d{3})+(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?)\s*€/g)],
+   px=pm.filter(x=>x.index-pm[0].index<40).map(x=>+x[1].replace(/ /g,'').replace(',','.')).filter(x=>x>0); // le prix, et l'ancien prix juste à côté
   const im=[...h.matchAll(/<img\b[^>]*?\b(?:data-src|src)=["']([^"']+)["']/gi)].map(x=>x[1]).find(x=>/images\/prod(uits)?\//.test(x));
   const cr=b.p==='g'?texte(h.match(/<a\b[^>]*href=["'][^"']*\/?m\d+_[^"']*["'][^>]*>([\s\S]*?)<\/a>/i)?.[1]).replace(/^\(|\)$/g,''):'';
   return {l,nom:noms.filter(x=>!/^(voir|detail|détail|acheter|ajouter|en savoir)/i.test(x)).sort((x,y)=>x.length-y.length).at(-1)||'',prix:px.length?Math.min(...px):0,img:im?new URL(im,b.base+'/').href:'',cr,r:/rupture|épuisé|indisponible/i.test(tt),tt}})}
