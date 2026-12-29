@@ -1,0 +1,14 @@
+// Mises à jour hebdomadaires. C'est le seul fichier à modifier chaque semaine.
+// ajouts : {cat, nom, crea, prix, lien, o, k, desc, le} ; lien = préfixe:chemin comme dans tours.js ; o = options (r épuisé, d à partir de) ; k = e effet, p effet probable, a accessoire, c contenu ; le = date AAAA-MM-JJ
+// prix : {"lien": nouveau prix} ; epuises et disponibles : ["lien"] ; fiches : même format que FICHES dans fiches.js
+// prochaine_page : prochaine page de magicdream.fr/collections/tours-de-magie/products.json?limit=25 à parcourir pour agrandir le catalogue
+// Ne pas ajouter (l'utilisateur a fait retirer ces catégories) : farces et gags, casse-tête, coffrets pour débutants, tours avec colombes, lapins ou autres animaux vivants
+const MAJ={
+"date":"2026-12-29",
+"prochaine_page":35,
+"ajouts":[],
+"prix":{},
+"epuises":[],
+"disponibles":[],
+"fiches":{}
+};

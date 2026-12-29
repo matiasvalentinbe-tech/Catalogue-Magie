@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catalogue de tours de magie</title>
+<meta name="claude:search" content="Catalogue déjà rempli de tours de magie et de prestidigitation en vente, avec catégorie, prix, créateur et lien vers la boutique. Chaque fiche dit l'effet du tour ou l'utilité de l'accessoire. On choisit une catégorie en image puis une sous-catégorie, on filtre par budget, créateur ou boutique, on voit les nouveautés, on compare les prix entre boutiques, un clic sur un tour ouvre sa fiche avec description, vidéo, review, angles et niveau, on garde des favoris et on tire un tour au hasard. Rouge et blanc façon dos de cartes à jouer, guide d'achat pour magicien.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#151011);--ink:light-dark(#1b1213,#f6eeee);--mut:light-dark(#6a5a5c,#b9a6a8);--line:light-dark(#e6dcdd,#3a2b2d);--red:#b3122b;--link:light-dark(#b3122b,#ff8c9b);--soft:light-dark(#f8eef0,#241a1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-inline:max(5vw,16px)}.in{max-width:1080px;margin:auto}
+input,select,button{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;min-height:44px;padding:8px 12px}
+button{cursor:pointer}.plein{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
+.im{display:block;flex:none}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap">
+</head>
+<body>
+<style>
+header{background:var(--red);color:#fff;overflow:hidden}
+header .in{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:26px 22px}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.05;font-weight:800;margin:0 0 8px;text-wrap:balance}
+header p{margin:0 0 14px;max-width:52ch}
+header button{background:#fff;color:#8c0b20;border:0;font-weight:600}
+header button:focus-visible{outline-color:#fff}
+header .in>svg{flex:none;width:clamp(96px,22vw,230px);margin-block:-10px -50px}
+@media(max-width:480px){header .in>svg{display:none}}
+</style>
+<header class="band"><div class="in">
+<div><h1>Catalogue de tours de magie</h1><p id="sum"></p><button id="hasard">Tirer un tour au hasard</button></div>
+<svg viewBox="0 0 200 150" aria-hidden="true">
+<g stroke="#7d0a1c" stroke-width="1.5" fill="#fff">
+<rect x="70" y="20" width="66" height="96" rx="7" transform="rotate(-32 103 150)"/>
+<rect x="70" y="20" width="66" height="96" rx="7" transform="rotate(-11 103 150)"/>
+<rect x="70" y="20" width="66" height="96" rx="7" transform="rotate(11 103 150)"/>
+<rect x="70" y="20" width="66" height="96" rx="7" transform="rotate(32 103 150)"/></g>
+<path transform="rotate(32 103 150) translate(103 66)" fill="#1b1213" d="M0-24C8-10 24-4 24 8c0 12-15 15-21 5 0 7 2 11 7 15h-20c5-4 7-8 7-15-6 10-21 7-21-5C-24-4-8-10 0-24z"/>
+</svg></div></header>
+<style>
+.tools{border-bottom:1px solid var(--line);padding-block:16px}
+.row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+#q{width:100%;margin-bottom:10px}
+.low{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin-top:8px}
+.low label{display:flex;gap:8px;align-items:center;min-height:44px}.low input{width:20px;height:20px;min-height:0;accent-color:var(--red)}
+#reset{margin-left:auto}
+#cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;padding-block:18px 4px}
+#cats button{display:flex;align-items:center;gap:12px;text-align:left;padding:7px;border-radius:12px;line-height:1.2;font-weight:600}
+#cats .im{width:52px;height:52px}
+#cats small{display:block;font-weight:400;font-size:14px;color:var(--mut);margin-top:2px}
+#cats button:hover{border-color:var(--link)}
+#cats button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+#cats button[aria-pressed=true] small{color:#fff}
+@media(max-width:640px){.row{grid-template-columns:repeat(2,minmax(0,1fr))}
+#cats{grid-template-columns:repeat(2,minmax(0,1fr))}#cats button{gap:8px;font-size:15px}#cats .im{width:40px;height:40px}}
+</style>
+<section class="band tools"><div class="in">
+<input id="q" type="search" placeholder="Chercher un tour, un effet ou un créateur" aria-label="Chercher un tour, un effet ou un créateur">
+<div class="row">
+<select id="prix" aria-label="Budget"><option value="">Tous les prix</option><option value="0-15">Jusqu'à 15 €</option><option value="15-30">15 à 30 €</option><option value="30-50">30 à 50 €</option><option value="50-100">50 à 100 €</option><option value="100-9999">Plus de 100 €</option></select>
+<select id="crea" aria-label="Créateur"></select>
+<select id="shop" aria-label="Boutique"></select>
+<select id="tri" aria-label="Tri"><option value="recent">Plus récents d'abord</option><option value="up">Prix croissant</option><option value="down">Prix décroissant</option><option value="nom">Nom A à Z</option><option value="crea">Créateur A à Z</option><option value="eco">Plus gros écart de prix</option><option value="baisse">Baisses de prix</option></select>
+</div>
+<div class="low"><label><input id="dispo" type="checkbox"> Masquer les tours épuisés</label><label><input id="fav" type="checkbox"> <span id="nfav">Mes favoris</span></label><button id="reset">Tout effacer</button></div>
+</div></section>
+<div class="band"><nav class="in" id="cats" aria-label="Grandes catégories"></nav></div>
+<style>
+.tete{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;margin:28px 0 8px;scroll-margin-top:12px}
+#mid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin:12px 0}#mid[hidden]{display:none}
+#mid button{display:flex;align-items:center;gap:10px;text-align:left;padding:6px;border-radius:10px;line-height:1.2;font-size:15px;font-weight:600}#mid .im{width:40px;height:40px;flex:none}#mid small{display:block;font-weight:400;font-size:14px;color:var(--mut)}
+#mid button[aria-pressed=true]{border-color:var(--red);box-shadow:inset 0 0 0 2px var(--red)}
+#sous{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px}#sous[hidden]{display:none}#sous button{border-radius:22px;min-height:44px;padding:6px 15px;font-size:15px}#sous button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+h2{font-size:28px;line-height:1.1;font-weight:800;margin:0}
+ul{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:64px minmax(0,1fr) 300px 44px;gap:4px 16px;align-items:center;border-top:1px solid var(--line);padding:12px 0}
+li .im{width:64px;height:64px}
+li b{display:block;font-weight:600;overflow-wrap:anywhere}
+li em{font-style:normal;font-size:14px;font-weight:600;border:1.5px solid var(--link);color:var(--link);border-radius:4px;padding:0 6px;white-space:nowrap}
+li small{font-size:14px;color:var(--mut)}
+.nom{border:0;background:none;padding:0;min-height:0;font-weight:600;text-align:left}.nom:hover{color:var(--link)}
+.voir{min-height:36px;padding:4px 12px;font-size:15px;font-weight:600;border-color:var(--link);color:var(--link);margin:2px 12px 2px 0}
+li[data-o]{cursor:pointer}
+.d{margin:2px 0 4px;line-height:1.4;max-width:58ch}.d span{font-weight:600;color:var(--link)}.d.g,.d.g span{color:var(--mut)}
+.par{border:0;background:none;padding:0;min-height:28px;font-size:14px;color:var(--mut);text-decoration:underline;text-underline-offset:3px;text-align:left}
+.offre{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;color:var(--ink);text-decoration:none}
+.offre+.offre{border-top:1px dashed var(--line)}
+.offre u{color:var(--link);font-weight:600;text-underline-offset:3px}
+.offre small{display:block}
+.offre strong{font-weight:800;font-size:19px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.offre i{font-style:normal;font-size:14px;font-weight:600;background:var(--red);color:#fff;border-radius:4px;padding:1px 6px;margin-left:6px;display:inline-block}
+.coeur{width:44px;height:44px;padding:9px;border-radius:50%}
+.coeur svg{display:block;fill:none;stroke:var(--link);stroke-width:2}.coeur[aria-pressed=true] svg{fill:var(--link)}
+#plus{display:block;margin:20px auto 0;padding-inline:28px}
+.vide{padding:40px 0;color:var(--mut)}
+#tirage{background:var(--soft);border-radius:14px;padding:16px 20px;margin-top:20px}
+#tirage li{border:0;padding:8px 0 0}
+footer{background:var(--soft);margin-top:40px;padding-block:24px;font-size:15px}footer p{margin:0 0 8px;max-width:70ch}
+@media(max-width:700px){#mid{grid-template-columns:repeat(2,minmax(0,1fr))}li{grid-template-columns:64px minmax(0,1fr) 44px;gap:2px 12px}.offres{grid-column:1/-1;grid-row:2}}
+</style>
+<main class="band"><div class="in">
+<section id="tirage" hidden aria-live="polite"></section>
+<div class="tete" id="tete"><h2 id="titre"></h2><span id="nb" aria-live="polite"></span></div>
+<nav id="mid" aria-label="Catégories" hidden></nav>
+<div id="sous" role="group" aria-label="Sous-catégories" hidden></div>
+<ul id="list"></ul><button id="plus" class="plein"></button>
+</div></main>
+<style>
+dialog{width:min(720px,100vw);max-width:100vw;max-height:92vh;margin:auto;padding:0;border:0;border-radius:16px;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#0009}
+.haut{background:var(--red);color:#fff;display:flex;gap:18px;align-items:center;padding:22px 64px 22px 22px;position:relative}
+.haut .im{width:104px;height:104px;border:3px solid #fff;border-radius:16px}
+.haut h2{font-size:clamp(24px,4vw,32px)}.haut p{margin:6px 0 0}
+#fermer{position:absolute;right:12px;top:12px;width:44px;height:44px;padding:0;border-radius:50%;background:#fff;color:#8c0b20;border:0;font-size:24px;line-height:1}
+.corps{padding:20px 22px 26px}.corps h3{font-size:19px;margin:24px 0 6px}.corps>p{margin:0 0 10px;font-size:17px;max-width:64ch}
+.liens{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 6px}
+.liens a{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:600;border:1.5px solid var(--link);color:var(--link);text-align:center}
+.liens a.plein{background:var(--red);border-color:var(--red);color:#fff}
+.corps .aide{font-size:14px;color:var(--mut)}
+dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:0 20px;margin:0}
+dt,dd{margin:0;padding:9px 0;border-top:1px solid var(--line)}dt{font-weight:600}dd small{color:var(--mut);font-size:14px;display:block}
+.suite{display:flex;flex-wrap:wrap;gap:8px}.suite button{display:flex;gap:8px;align-items:center;text-align:left;padding:6px 12px 6px 6px;border-radius:10px;font-size:15px}.suite .im{width:36px;height:36px}
+@media(max-width:560px){dialog{height:100dvh;max-height:100dvh;border-radius:0}.liens{grid-template-columns:1fr}.haut .im{width:76px;height:76px}dl{grid-template-columns:minmax(0,1fr)}dt{padding-bottom:0}dd{border:0;padding-top:0}}
+</style>
+<dialog id="fiche" aria-labelledby="ftitre"></dialog>
+<footer class="band"><div class="in">
+<p>Prix relevés à partir de décembre 2026 sur les sites des boutiques. Ils peuvent changer, et les frais de port ne sont pas compris : le lien mène à la fiche du vendeur.</p>
+<p>« Créateur non indiqué » veut dire que la page de la boutique ne le mentionne pas. Le nom affiché est parfois celui de la marque ou de l'éditeur.</p>
+<p>« Nouveau » : article arrivé récemment dans une boutique, relevé le 29 décembre 2026. Le tour lui-même peut être plus ancien. L'étiquette disparaît au bout de 60 jours.</p>
+<p>« Effet probable » : description déduite du nom et du type de tour, à vérifier chez le vendeur. « Genre » : l'effet exact n'est pas connu ici.</p>
+<p>Les petites images sont des dessins qui rappellent le type de tour. Ce ne sont pas les photos des produits.</p>
+<p>Les favoris restent dans ce navigateur, sur cet appareil. C'est une sélection de six boutiques, pas la totalité du marché.</p>
+</div></footer>
+<script src="tours.js"></script>
+<script src="descriptions.js"></script>
+<script src="fiches.js"></script>
+<script src="dates.js"></script>
+<script src="semaine.js"></script>
+<script src="auto.js"></script>
+<script src="images.js"></script>
+<script>
+{
+const D='https://magicdream.fr/collections/',MD='Magic Dream';
+const BASE={n:['https://magicdream.fr/products/',MD],c:[D+'cartes/products/',MD],m:[D+'mentalisme/products/',MD],p:[D+'pieces/products/',MD],b:['https://www.magieenligne.com/product-page/','Magie en Ligne'],x:['https://merlinmagie.fr/','Merlin Magie'],a:['https://abracadabreizh.com/tours-de-magie/','Abracadabreizh'],g:['https://www.magicaplanet.com/','Magica Planet'],k:['https://magie-climax.com/produit/','Climax']};
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),cmp=(a,b)=>a.localeCompare(b,'fr');
+// Une fiche par tour ; le même tour vendu ailleurs devient une offre de plus.
+const cle=s=>norm(s).replace(/\(.*?\)/g,'').replace(/^(the|le|la|les) /,'').replace(/[^a-z0-9]+/g,' ').trim();
+const mots=s=>norm(s).split(/[^a-z0-9]+/).filter(m=>m.length>2&&!['the','les','magic'].includes(m));
+const jours=d=>(Date.now()-new Date(d+'T12:00'))/864e5,FRAIS=60;
+const lignes=Object.entries(TOURS).flatMap(([cat,txt])=>txt.split('\n').map(l=>[cat,l,jours('2026-12-29')<FRAIS]));
+const connus=new Set(lignes.map(l=>l[1].split('|')[3]));
+for(const a of MAJ.ajouts||[]){if(!a.lien||!BASE[a.lien[0]]||connus.has(a.lien)||!TOURS[a.cat])continue;connus.add(a.lien);lignes.push([a.cat,[a.nom,a.crea||'',a.prix,a.lien,(a.o||'').replace(/n/g,'')+'n'].join('|'),jours(a.le||MAJ.date)<FRAIS]);if(a.desc)DESC[a.lien]=(a.k||'p')+a.desc}
+const NOMG={'Cartes':'tour de cartes','Pièces':'tour de pièces','Billets':'tour de billets','Mentalisme':'tour de mentalisme','Close-up':'tour de close-up','Livres et vidéos':'livre ou vidéo','Accessoires':'accessoire','Scène et salon':'tour de scène ou de salon','Enfants':'tour pour enfants','Numérique':'tour avec un téléphone','Jeux marqués et de collection':'jeu de cartes'};
+// auto.js : lignes ajoutées par le robot de la version autonome
+const cleLien=u=>/^[cmpn]:/.test(u)?'n:'+u.slice(2):u,normaux=new Set([...connus].map(cleLien));
+for(const [cat,nom,crea,prix,lien,o,le,ef,niv,ang] of AUTO.lignes||[]){if(!BASE[lien[0]]||normaux.has(cleLien(lien))||!TOURS[cat])continue;normaux.add(cleLien(lien));const f=jours(le)<FRAIS;lignes.push([cat,[nom,crea,prix,lien,o+(f?'n':'')].join('|'),f]);DESC[lien]=ef||'g'+(NOMG[cat]||cat.toLowerCase());if(niv||ang)FICHES[lien]={...(niv&&{n:niv}),...(ang&&{a:ang})}}
+MAJ.prix=Object.assign({},MAJ.prix,AUTO.prix);if(AUTO.date>MAJ.date)MAJ.date=AUTO.date;
+Object.assign(FICHES,MAJ.fiches||{});const EP=new Set(AUTO.epuises||MAJ.epuises||[]),DI=new Set(AUTO.disponibles||MAJ.disponibles||[]);
+const DT={};for(const o of [DATES,AUTO.dates||{}])for(const k in o)DT[cleLien(k)]=o[k];for(const a of MAJ.ajouts||[])if(a.le&&a.le>'2020-01-01')DT[cleLien(a.lien)]=a.le;for(const l of AUTO.lignes||[])if(l[6]>'2020-01-01')DT[cleLien(l[4])]=l[6];
+const all=[],parNom=new Map();let nOffres=0;
+for(const [cat,lg,frais] of lignes){
+ let [nom,crea,px,u,o='']=lg.split('|');const b=BASE[u[0]];if(!frais)o=o.replace('n','');if(DI.has(u))o=o.replace('r','');if(EP.has(u)&&!o.includes('r'))o+='r';if(MAJ.prix?.[u]!=null)px=MAJ.prix[u];
+ const of={prix:+px,url:b[0]+u.slice(2),shop:b[1],o,id:u};nOffres++;
+ const k=cle(nom),ex=(parNom.get(k)||[]).find(t=>{if(t.offres.some(x=>x.shop===of.shop)||(t.cat==='Livres et vidéos')!==(cat==='Livres et vidéos')||cat==='Grandes illusions'&&!crea!==!t.crea)return false;const p=t.offres[0].prix,e=Math.max(p,of.prix)/Math.max(.01,Math.min(p,of.prix));
+  return e<=2.5&&(!t.crea||!crea||mots(crea).some(m=>mots(t.crea).includes(m)))});
+ if(ex){ex.offres.push(of);ex.crea=ex.crea||crea}else{const t={cat,nom,crea,url:of.url,offres:[of]};all.push(t);parNom.set(k,[...(parNom.get(k)||[]),t])}
+}
+// description : l'effet connu passe avant l'effet probable, puis l'accessoire, le contenu et le simple genre
+const RANG='eacpg',NOMD={e:'Effet',p:'Effet probable',a:'Accessoire',c:'Contenu',g:'Genre'};
+all.forEach((t,i)=>t.i=i);
+for(const t of all){const d=t.offres.map(x=>DESC[x.id]).filter(Boolean).sort((a,b)=>RANG.indexOf(a[0])-RANG.indexOf(b[0]))[0]||'';t.k=d[0]||'';t.desc=t.k==='g'?d[1].toUpperCase()+d.slice(2)+'. Effet exact à voir chez le vendeur.':d.slice(1);
+t.offres.sort((a,b)=>a.o.includes('r')-b.o.includes('r')||a.prix-b.prix);t.prix=t.offres[0].prix;t.neuf=t.offres.some(x=>x.o.includes('n'));t.epuise=t.offres.every(x=>x.o.includes('r'));t.txt=norm(t.nom+' '+t.crea+' '+t.desc+(t.k==='a'?' accessoire':''));const l=t.offres.filter(x=>!x.o.includes('r')).map(x=>x.prix);t.date=t.offres.map(x=>DT[cleLien(x.id)]||(x.o.includes('n')?'2026-12-01':'')).filter(Boolean).sort()[0]||'';t.sur=t.offres.some(x=>DT[cleLien(x.id)]);t.baisse=Math.max(0,...t.offres.map(x=>{const b=AUTO.baisses?.[x.id];return b&&jours(b[1])<30&&!x.o.includes('r')&&b[0]>x.prix?1-x.prix/b[0]:0}));t.eco=l.length>1?Math.max(...l)-Math.min(...l):0}
+// sous-catégories : la première règle qui correspond l'emporte, sinon « Autres »
+const SOUS={
+'Cartes':[['Jeux truqués',/invisible|svengali|radio|brainwave|jeu a forcer|one way|mental photo|nudiste|mirage|stripper|biseaute|gaff|omni|marque|marked|x ray deck|haunted deck/],['Bonneteau',/monte|bonneteau|find the|voyageurs? sous/],['As, rois et dames',/\bas\b|\baces?\b|\brois?\b|kings?|dames?|reines?|queens?/],['Carte signée retrouvée',/signee|portefeuille|wallet|enveloppe|poche|epingle/],['Prédictions et coïncidences',/predi|prevu|coinciden|annonce|meme carte|identique|devine|acaan|position|pensee/],['Transformations',/transform|devien|chang|couleur|blanc|imprim|fond/],['Cartes qui bougent',/monte|saute|flotte|remonte|sort toute|coupe tout|travers|trou|disparai|apparai/],['Cartes déchirées et réparées',/dechir|repar|coupee|entiere|reconstitu/],['Cartes retrouvées ou révélées',/retrouve|revel|choisie|seule|nommee|trouve/]],
+'Pièces':[['Boîtes Okito et Boston',/okito|boston|coin box|purse box/],['Pièces à travers',/travers|bouteille|glass|thru|through/],['Pièces chinoises et cuivre-argent',/chinoise|chinese|copper|silver|scotch|cbs/],['Matrix et voyages',/matrix|voyag|across|coins des|rejoign|places/],['Pièces tordues ou transformées',/tord|plie|devien|chang|retreci|decale/],['Apparitions et disparitions',/appar|dispar|vanish/]],
+'Billets':[['Papier en billets',/papier|feuille|imprim|presse|paper/],['Billet percé ou réparé',/perc|stylo|travers|repar|dechir|crayon/],['Billet qui change',/valeur|devien|change|transform|echang/],['Apparitions de billets',/appar|jailli|liasse|pile|rempli/],['Billet retrouvé',/retrouv|enveloppe|citron|fruit|cle/]],
+'Mentalisme':[['Book tests',/book|livre|dictionnaire|mot pense/],['Symboles et ESP',/\besp\b|symbole/],['Lecture de papiers et carnets',/ecrit|ecrire|pad|bloc|billet ecrit|carnet|portefeuille|peek|message/],['Dessins reproduits',/dessin/],['Dés et nombres',/dice|nombre|chiffre|total|calcul|addition|numero|cubes?/],['Prédictions de cartes',/carte/],['Couleurs et objets choisis',/couleur|objet|foulard|ballon|collier|cle\b|cles|fleur|boite/],['Électronique',/electroni|appareil|application|telephone|remote|pitata|iarvel|montre/],['Prédictions',/predi|prevu|choix|devine|revel/]],
+'Télékinésie':[['Métal tordu',/tord|plie|cuillere|clou|trombone|couvert/],['Lumières',/ampoule|light|shine|allume/],['Objets qui bougent',/./]],
+'Close-up':[['Gobelets, coquilles et vases',/gobelet|cup|coquille|vase/],['Balles et objets en mousse',/mousse|sponge/],['Élastiques, liens et chaînes',/elastique|chaine|band|perle|collier|attach/],['Cubes et dés',/\bcube|dice/],['Lumières',/lumi|light|ampoule/],['Stylos et feutres',/stylo|feutre|marqueur|pen\b|crayon/],['Tenyo',/tenyo/],['Portefeuilles et boîtes',/portefeuille|wallet|boite|box|mallette|coffre/],['Téléphone et objets du quotidien',/telephone|briquet|canette|verre|bouteille|chewing|bonbon|capsule|cle/],['Traversées et évasions',/travers|libere|echappe/]],
+'Bagues':[['Bague retrouvée',/cles|lacet|retrouv|portefeuille/],['Bagues qui changent',/chang|epaissi|couleur/],['Apparitions et enclavements',/./]],
+'Lévitation et fil invisible':[['Tables et guéridons volants',/table|gueridon/],['Verres et bouteilles',/verre|bouteille|canette/],['Objets flottants',/./]],
+'Cordes et foulards':[['Cordes',/corde|rope|noeud|lacet|\bfil\b/],['Foulards qui changent de couleur',/couleur|chang|damier|blendo|pois|tache/],['Foulards qui apparaissent ou voyagent',/./]],
+'Feu et fumée':[['Portefeuilles et livres en feu',/portefeuille|livre|wallet|book/],['Fumée',/fumee|smoke/],['Bougies, torches et baguettes',/bougie|torche|baguette|canne|allumette/],['Flammes dans les mains',/main|doigt|flash|boule de feu|flamme/],['Boîtes et coupes',/./]],
+'Liquides et verres':[['Bouteilles et canettes',/bouteille|canette|bottle/],['Verres',/verre|glass/],['Eau, lait et poissons',/./]],
+'Scène et salon':[['Fleurs',/fleur|bouquet|rose/],['Cannes et baguettes',/canne|cane|baguette/],['Dés et cubes géants',/dice|cube/],['Anneaux chinois et boules',/anneaux|rings|boule|balles/],['Boîtes et tubes à production',/boite|box|tube|tiroir|sac|coffre|casserole|poele/],['Neige et confettis',/neige|confetti|papier|coil|journal/]],
+'Halloween et frissons':[['Vaudou et esprits',/vaudou|voodoo|esprit|spirit|hant|haunt|fantome|ghost/],['Effets qui font peur',/./]],
+'Enfants':[['Livres à colorier et dessins',/color|crayon|dessin|pages/],['Cache-cache et échanges de places',/cachette|cherch|echange|places/],['Animaux et peluches',/lapin|ours|peluche|raton|chien|singe|animal|marionnette|clown/],['Balles et objets en mousse',/mousse|balle|sponge/],['Noël',/noel|santa|nicolas|christmas/],['Bonbons et gourmandises',/bonbon|sucette|biscuit|gateau|glace|boisson/]],
+'Numérique':[['Applications',/application|iphone|ios/],['QR codes et photos',/qr|photo|image|galerie/],['Appareils électroniques',/appareil|pack|outil|wifi|montre/]],
+'Accessoires':[['Pièces et coquilles',/piece|coquille|dollar|pieces/],['Foulards et cordes',/foulard|corde|\bfil\b|ciseaux/],['Faux pouces et aimants',/faux (pouce|doigt|bout)|pouce|aimant|bague/],['Balles et mousse',/balle|mousse|nez|boules/],['Cartes et étuis',/carte|jeu|etui|cartes/],['Tables et tapis',/table|tapis|socle|marchepied|plateau/],['Écriture et mentalisme',/ecri|crayon|bloc|information|prediction/],['Ballons',/ballon/],['Feu et neige',/feu|brule|flamm|neige|ruban/],['Recharges et décors',/recharge|rechange|decor|kit/],['Sacs et vêtements',/sac|poche|forme|baguette/]],
+'Jeux marqués et de collection':[['Jeux marqués',/marque|lit la carte/],['Bicycle',/bicycle/],['Jeux géants et truqués',/truque|geant|speciale|lettres/],['Jeux de collection',/./]],
+'Livres et vidéos':[['Cartes',/carte/],['Mentalisme',/mentalisme/],['Pièces et billets',/pieces|billet/],['Cordes, élastiques et balles',/corde|elastique|balle|gobelet/],['Théorie et présentation',/construction|presentation/],['Enfants',/enfant/],['Magie générale',/./]]};
+for(const t of all){const x=norm((t.nom+' '+t.desc).replace(/(^|[^\p{L}])dés?(?!\p{L}| à coudre)/giu,'$1dice')).replace(/œ/g,'oe').replace(/[^a-z0-9]+/g,' ');t.sous=SOUS[t.cat]?(SOUS[t.cat].find(([,r])=>r.test(x))||[t.k==='g'?'Effet non précisé':'Autres'])[0]:''}
+// trois étages : grande catégorie, catégorie, sous-catégorie
+const NEW='Nouveautés',GRANDS={'Cartes':['Cartes','Jeux marqués et de collection'],'Mentalisme':['Mentalisme','Télékinésie'],'Close-up':['Pièces','Billets','Bagues','Close-up','Numérique'],'Scène et salon':['Scène et salon','Cordes et foulards','Lévitation et fil invisible','Feu et fumée','Liquides et verres','Grandes illusions','Évasion','Halloween et frissons','Enfants'],'Accessoires':['Accessoires'],'Livres et vidéos':['Livres et vidéos']};
+const NOMC={'Cartes':'Tours de cartes','Mentalisme':'Lecture de pensée et prédictions','Close-up':'Petits objets','Numérique':'Téléphone','Scène et salon':'Effets de scène'},nomc=c=>NOMC[c]||c,grandDe=c=>Object.keys(GRANDS).find(g=>GRANDS[g].includes(c));
+const grands=[NEW,...Object.keys(GRANDS)],cats=[NEW,...Object.keys(TOURS)],ids=['q','prix','crea','shop','tri'],PAS=40;let grand='',sous='',cat='',max=PAS,res=[];
+let favs=new Set();try{favs=new Set(JSON.parse(localStorage.getItem('tours-favoris')||'[]'))}catch(e){}
+const estFav=t=>t.offres.some(x=>favs.has(x.id));
+const eur=n=>n===0?'Gratuit':n.toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
+const noms=[...new Set(all.map(t=>t.crea).filter(Boolean))].sort(cmp),bout=[...new Set(all.flatMap(t=>t.offres.map(x=>x.shop)))].sort(cmp);
+const opt=(a,l)=>`<option value="">${a}</option>`+l.map(v=>`<option>${esc(v)}</option>`).join('');
+if(!Object.keys(AUTO.baisses||{}).length)$('tri').querySelector('[value=baisse]').remove();
+$('crea').innerHTML=opt('Tous les créateurs',noms);$('shop').innerHTML=opt('Toutes les boutiques',bout);
+$('sum').textContent=`${all.length.toLocaleString('fr-FR')} tours, livres et accessoires, ${noms.length} créateurs et marques, ${bout.length} boutiques comparées. Mis à jour le ${new Date(MAJ.date+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})}.`;
+const offre=(x,i,t)=>`<a class="offre" href="${esc(x.url)}" target="_blank" rel="noopener"><span><u>${esc(x.shop)}</u>${i===0&&t.eco>0?'<i>Moins cher</i>':''}${x.o.includes('r')?'<small>Épuisé</small>':''}</span><strong>${x.o.includes('d')?'dès ':''}${eur(x.prix)}</strong></a>`;
+const li=t=>`<li data-o="${t.i}">${image(t)}<div><b><button class="nom" data-o="${t.i}">${esc(t.nom)}</button>${t.neuf?' <em>Nouveau</em>':''}${t.baisse>0?` <em>Prix en baisse, -${Math.max(1,Math.round(t.baisse*100))} %</em>`:''}</b>${t.desc?`<p class="d ${t.k}"><span>${NOMD[t.k]} :</span> ${esc(t.desc)}</p>`:''}<button class="voir" data-o="${t.i}">Fiche et vidéo</button>${t.crea?`<button class="par" data-c="${esc(t.crea)}">Par ${esc(t.crea)}</button>`:'<small>Créateur non indiqué</small>'}${cat?'':`<br><small>${esc(nomc(t.cat))}</small>`}</div><div class="offres">${t.offres.map((x,i)=>offre(x,i,t)).join('')}</div><button class="coeur" data-f="${t.i}" aria-pressed="${estFav(t)}" aria-label="Favori : ${esc(t.nom)}"><svg viewBox="0 0 24 24"><path d="M12 20S3 14 3 8.5C3 5.5 5.3 4 7.5 4 9.5 4 11 5 12 6.8 13 5 14.5 4 16.5 4 18.7 4 21 5.5 21 8.5 21 14 12 20 12 20z"/></svg></button></li>`;
+function filtre(){
+ const q=norm($('q').value.trim()).split(/\s+/).filter(Boolean),pr=$('prix').value,[lo,hi]=pr.split('-').map(Number),c=$('crea').value,s=$('shop').value;
+ return all.filter(t=>q.every(m=>t.txt.includes(m))&&(!pr||t.prix<=hi&&(lo===0||t.prix>lo))&&(!c||t.crea===c)&&(!s||t.offres.some(x=>x.shop===s))&&(!$('dispo').checked||!t.epuise)&&(!$('fav').checked||estFav(t)));
+}
+function draw(){
+ const base=filtre(),nb={},ng={};for(const t of base){const g=grandDe(t.cat);nb[t.cat]=(nb[t.cat]||0)+1;ng[g]=(ng[g]||0)+1;if(t.neuf)ng[NEW]=(ng[NEW]||0)+1}
+ $('cats').innerHTML=grands.map((c,i)=>`<button data-c="${esc(c)}" aria-pressed="${c===grand}">${tuile(c,i)}<span>${esc(c)}<small>${(ng[c]||0).toLocaleString('fr-FR')} ${/^(Acc|Livres|Nouv)/.test(c)?'article':'tour'}${ng[c]>1?'s':''}</small></span></button>`).join('');
+ const dg=base.filter(t=>!grand||(grand===NEW?t.neuf:grandDe(t.cat)===grand)),l2=grand===NEW?cats.filter(c=>dg.some(t=>t.cat===c)):(GRANDS[grand]||[]),nc={};for(const t of dg)nc[t.cat]=(nc[t.cat]||0)+1;
+ $('mid').hidden=l2.length<2;$('mid').innerHTML=l2.length<2?'':l2.map((c,i)=>`<button data-m="${esc(c)}" aria-pressed="${c===cat}">${tuile(c,i+1)}<span>${esc(nomc(c))}<small>${nc[c]||0}</small></span></button>`).join('');
+ const dansCat=dg.filter(t=>!cat||t.cat===cat),ns={};if(cat)for(const t of dansCat)ns[t.sous]=(ns[t.sous]||0)+1;
+ const noms2=cat&&SOUS[cat]?[...SOUS[cat].map(x=>x[0]),'Autres','Effet non précisé'].filter(c=>ns[c]||c===sous):[];
+ $('sous').hidden=noms2.length<2;$('sous').innerHTML=noms2.length<2?'':['',...noms2].map(c=>`<button data-s="${esc(c)}" aria-pressed="${c===sous}">${esc(c||'Tout')} (${c?ns[c]||0:dansCat.length})</button>`).join('');
+ res=dansCat.filter(t=>!sous||t.sous===sous).sort({recent:(a,b)=>b.neuf-a.neuf||cmp(b.date,a.date)||a.prix-b.prix,up:(a,b)=>a.prix-b.prix,down:(a,b)=>b.prix-a.prix,nom:(a,b)=>cmp(a.nom,b.nom),crea:(a,b)=>!a.crea-!b.crea||cmp(a.crea,b.crea),eco:(a,b)=>b.eco-a.eco,baisse:(a,b)=>b.baisse-a.baisse||a.prix-b.prix}[$('tri').value]);
+ const ou=[grand,cat&&l2.length>1?nomc(cat):'',sous].filter(Boolean).join(' › ');
+ $('titre').textContent=($('fav').checked?'Mes favoris'+(ou?' : '+ou:''):ou)||'Tous les tours';
+ const tot=$('fav').checked&&res.length?`, ${eur(res.reduce((a,t)=>a+t.prix,0))} au total`:'';
+ $('nb').textContent=res.length+(res.length>1?' résultats':' résultat')+tot;
+ $('nfav').textContent=`Mes favoris (${all.filter(estFav).length})`;liste();
+}
+function liste(){
+ $('list').innerHTML=res.length?res.slice(0,max).map(li).join(''):`<li class="vide" style="display:block">${$('fav').checked&&!favs.size?'Aucun favori pour l\'instant. Touche le cœur à droite d\'un tour pour le garder ici.':'Aucun tour ne correspond. Élargis le budget ou touche « Tout effacer ».'}</li>`;
+ const n=res.length-max;$('plus').hidden=n<=0;$('plus').style.display=n>0?'':'none';$('plus').textContent=`Voir ${Math.min(PAS,n)} tours de plus`;
+}
+const etat=()=>({grand,cat,sous,max,d:$('dispo').checked,f:$('fav').checked,v:ids.map(i=>$(i).value)});
+const garde=()=>window.claude?.hot?.snapshot?.(etat),upd=()=>{max=PAS;draw();garde()};
+const vers=()=>$('tete').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+for(const i of [...ids,'dispo','fav'])$(i).addEventListener('input',upd);
+const seul=g=>g&&GRANDS[g]?.length===1?GRANDS[g][0]:'';
+$('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;grand=b.dataset.c===grand?'':b.dataset.c;cat=seul(grand);sous='';upd();[...$('cats').children].find(x=>x.dataset.c===b.dataset.c)?.focus({preventScroll:true});if(grand)vers()});
+$('mid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.m===cat?'':b.dataset.m;sous='';upd();[...$('mid').children].find(x=>x.dataset.m===b.dataset.m)?.focus({preventScroll:true})});
+document.querySelector('main').addEventListener('click',e=>{
+ const lig=e.target.closest('[data-o]');if(lig&&!e.target.closest('a,.par,.coeur')){ouvre(all[lig.dataset.o]);return}
+ const p=e.target.closest('.par'),f=e.target.closest('.coeur');
+ if(p){grand=cat=sous='';for(const i of ['q','prix','shop'])$(i).value='';$('fav').checked=false;$('crea').value=p.dataset.c;upd();vers()}
+ if(f){const t=all[f.dataset.f],on=!estFav(t);for(const x of t.offres)favs.delete(x.id);if(on)favs.add(t.offres[0].id);
+  try{localStorage.setItem('tours-favoris',JSON.stringify([...favs]))}catch(e){}
+  if($('fav').checked)draw();else{for(const b of document.querySelectorAll(`.coeur[data-f="${f.dataset.f}"]`))b.setAttribute('aria-pressed',on);$('nfav').textContent=`Mes favoris (${all.filter(estFav).length})`}}
+});
+// fiche détaillée
+const EXPL={'Cartes':'Se joue de près ou à table, avec un jeu de cartes.','Pièces':'Se joue de près, avec des pièces.','Billets':'Se joue de près, souvent avec un billet emprunté.','Mentalisme':'Se joue en close-up, en salon ou sur scène selon la taille du matériel.','Close-up':'Se joue de près, debout ou à table.','Scène et salon':'Se joue devant un groupe, en salon ou sur scène.','Grandes illusions':'Se joue sur scène, avec de la place et de la préparation.','Enfants':'Pensé pour un public d\'enfants, en salon ou à un anniversaire.','Feu et fumée':'À jouer avec prudence : du feu ou de la fumée, donc loin du public et avec de quoi éteindre.','Liquides et verres':'Prévois de quoi essuyer, et teste avant le spectacle.','Halloween et frissons':'Idéal pour une soirée à thème ou une histoire qui fait peur.','Numérique':'Se joue avec un téléphone : vérifie qu\'il est compatible.','Cordes et foulards':'Se joue debout, de près ou en salon.','Lévitation et fil invisible':'L\'éclairage et la distance comptent beaucoup.','Télékinésie':'Se joue de près : l\'objet peut souvent être montré ensuite.','Bagues':'Se joue de près, souvent avec une bague empruntée.','Évasion':'Entraîne-toi avec quelqu\'un à côté de toi, jamais seul, et garde les clés à portée de main.'};
+const FACE={'Lévitation et fil invisible':'f','Grandes illusions':'f','Mentalisme':'e','Numérique':'e'};
+const yt=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
+function ouvre(t){
+ const F=Object.assign({},...t.offres.map(x=>FICHES[x.id]||{}).reverse()),objet=/^(Acc|Livres|Jeux)/.test(t.cat),court=t.nom.replace(/\(.*?\)/g,'').split(',')[0].trim(),q=court+' '+t.crea,rien='<small>Non précisé. Regarde une review pour le savoir.</small>';
+ const ang=F.a?(F.a==='e'?'Peut se faire entouré':'Plutôt de face')+'<small>D\'après la fiche de la boutique.</small>':FACE[t.cat]?(FACE[t.cat]==='e'?'Souvent possible entouré':'Souvent plutôt de face')+'<small>En général pour ce genre de tour. À vérifier dans une review.</small>':rien;
+ const freres=t.crea?all.filter(x=>x!==t&&x.crea===t.crea).slice(0,4):[],proches=all.filter(x=>x!==t&&x.cat===t.cat&&!freres.includes(x)&&Math.abs(x.prix-t.prix)<=Math.max(8,t.prix*.25)&&'ep'.includes(x.k||'-')).slice(0,4);
+ const sug=l=>`<div class="suite">${l.map(x=>`<button data-o="${x.i}">${image(x)}${esc(x.nom)}</button>`).join('')}</div>`;
+ $('fiche').innerHTML=`<div class="haut">${image(t)}<div><h2 id="ftitre">${esc(t.nom)}</h2><p>${t.crea?'Par '+esc(t.crea)+' · ':''}${esc(grandDe(t.cat)===t.cat?t.cat:grandDe(t.cat)+', '+nomc(t.cat).toLowerCase())}${t.sous&&!/^(Autres|Effet non)/.test(t.sous)?', '+esc(t.sous.toLowerCase()):''}${t.neuf?' · Nouveau':''}</p></div><button id="fermer" aria-label="Fermer la fiche">×</button></div><div class="corps">
+ <h3 style="margin-top:0">${t.k==='a'?'À quoi ça sert':t.k==='c'?'Ce que c\'est':t.k==='p'?'Effet probable':t.k==='g'?'Genre':'Ce que voit le public'}</h3><p>${esc(F.t||t.desc)}</p>${objet||!EXPL[t.cat]?'':`<p>${EXPL[t.cat]}</p>`}
+ <div class="liens"><a class="plein" href="${esc(F.v||yt(q+(objet?' magic':' magic trick')))}" target="_blank" rel="noopener">${F.v?'Voir la vidéo de démo':'Chercher la vidéo'}</a><a href="${esc(yt(q+' magic review'))}" target="_blank" rel="noopener">Chercher une review</a></div>
+ <p class="aide">${F.v?'La vidéo s\'ouvre dans un nouvel onglet.':'La recherche YouTube s\'ouvre dans un nouvel onglet. La page du vendeur contient souvent aussi une vidéo.'}</p>
+ <h3>En pratique</h3><dl>${objet?'':`<dt>Entouré ou de face</dt><dd>${ang}</dd><dt>Niveau</dt><dd>${F.n?esc(F.n):rien}</dd><dt>Apprentissage</dt><dd>${F.d?esc(F.d):rien}</dd>`}${t.sur?`<dt>En boutique depuis</dt><dd>${new Date(t.date+'T12:00').toLocaleDateString('fr-FR',{month:'long',year:'numeric'})}<small>Date chez le vendeur. Le tour peut être plus ancien.</small></dd>`:''}<dt>Dans la boîte</dt><dd>${F.m?esc(F.m):'<small>Non précisé. Voir chez le vendeur.</small>'}</dd></dl>
+ <h3>Où l'acheter</h3>${t.offres.map((x,i)=>offre(x,i,t)).join('')}
+ ${freres.length?'<h3>Du même créateur</h3>'+sug(freres):''}${proches.length?'<h3>Dans le même genre et le même budget</h3>'+sug(proches):''}</div>`;
+ if(!$('fiche').open)$('fiche').showModal();$('fiche').scrollTop=0;
+}
+$('fiche').addEventListener('click',e=>{if(e.target===$('fiche')||e.target.closest('#fermer'))return $('fiche').close();const b=e.target.closest('[data-o]');if(b)ouvre(all[b.dataset.o])});
+$('sous').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sous=b.dataset.s===sous?'':b.dataset.s;upd();[...$('sous').children].find(x=>x.dataset.s===sous)?.focus({preventScroll:true})});
+$('plus').addEventListener('click',()=>{max+=PAS;liste();garde()});
+$('reset').addEventListener('click',()=>{grand=cat=sous='';$('dispo').checked=$('fav').checked=false;for(const i of ids)$(i).value=i==='tri'?'recent':'';$('tirage').hidden=true;upd()});
+$('hasard').addEventListener('click',()=>{const l=(res.length?res:all).filter(t=>!t.epuise),t=l[Math.random()*l.length|0];if(!t)return;const c=cat;cat='';$('tirage').innerHTML='<h2>Le tour tiré au hasard</h2><ul>'+li(t)+'</ul>';cat=c;$('tirage').hidden=false;$('tirage').scrollIntoView({block:'center'})});
+const start=d=>{if(d?.v){grand=grands.includes(d.grand)?d.grand:'';cat=grand&&cats.includes(d.cat)&&(grand===NEW||GRANDS[grand].includes(d.cat))?d.cat:'';sous=cat&&d.sous||'';max=d.max||PAS;$('dispo').checked=d.d;$('fav').checked=!!d.f;ids.forEach((i,k)=>{$(i).value=d.v[k]});if(!$('tri').value)$('tri').value='recent'}draw()};
+draw();window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
