@@ -13,7 +13,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system
 .band{padding-inline:max(5vw,16px)}.in{max-width:1080px;margin:auto}
 input,select,button{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;min-height:44px;padding:8px 12px}
 button{cursor:pointer}.plein{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
-.im{display:block;flex:none}
+.im{display:block;flex:none}.ph{position:relative;overflow:hidden;border-radius:10px}.ph .im{width:100%!important;height:100%!important;border:0!important}.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}.grande{margin:0 0 18px;text-align:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px}.grande img{display:block;margin:auto;max-width:100%;max-height:340px}.grande figcaption{font-size:14px;color:#555}
 :focus-visible{outline:3px solid var(--link);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -131,8 +131,8 @@ dt,dd{margin:0;padding:9px 0;border-top:1px solid var(--line)}dt{font-weight:600
 <p>« Créateur non indiqué » veut dire que la page de la boutique ne le mentionne pas. Le nom affiché est parfois celui de la marque ou de l'éditeur.</p>
 <p>« Nouveau » : article arrivé récemment dans une boutique, relevé le 29 décembre 2026. Le tour lui-même peut être plus ancien. L'étiquette disparaît au bout de 60 jours.</p>
 <p>« Effet probable » : description déduite du nom et du type de tour, à vérifier chez le vendeur. « Genre » : l'effet exact n'est pas connu ici.</p>
-<p>Les petites images sont des dessins qui rappellent le type de tour. Ce ne sont pas les photos des produits.</p>
-<p>Les favoris restent dans ce navigateur, sur cet appareil. C'est une sélection de six boutiques, pas la totalité du marché.</p>
+<p id="pimg">Les petites images sont des dessins qui rappellent le type de tour. Ce ne sont pas les photos des produits.</p>
+<p>Les favoris restent dans ce navigateur, sur cet appareil. C'est une sélection de quelques boutiques, pas la totalité du marché.</p>
 </div></footer>
 <script src="tours.js"></script>
 <script src="descriptions.js"></script>
@@ -144,7 +144,7 @@ dt,dd{margin:0;padding:9px 0;border-top:1px solid var(--line)}dt{font-weight:600
 <script>
 {
 const D='https://magicdream.fr/collections/',MD='Magic Dream';
-const BASE={n:['https://magicdream.fr/products/',MD],c:[D+'cartes/products/',MD],m:[D+'mentalisme/products/',MD],p:[D+'pieces/products/',MD],b:['https://www.magieenligne.com/product-page/','Magie en Ligne'],x:['https://merlinmagie.fr/','Merlin Magie'],a:['https://abracadabreizh.com/tours-de-magie/','Abracadabreizh'],g:['https://www.magicaplanet.com/','Magica Planet'],k:['https://magie-climax.com/produit/','Climax']};
+const BASE={n:['https://magicdream.fr/products/',MD],c:[D+'cartes/products/',MD],m:[D+'mentalisme/products/',MD],p:[D+'pieces/products/',MD],b:['https://www.magieenligne.com/product-page/','Magie en Ligne'],x:['https://merlinmagie.fr/','Merlin Magie'],a:['https://abracadabreizh.com/tours-de-magie/','Abracadabreizh'],g:['https://www.magicaplanet.com/','Magica Planet'],t:['https://www.marchanddetrucs.com/magasin-de-magie/','Marchand de Trucs'],k:['https://magie-climax.com/produit/','Climax']};
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),cmp=(a,b)=>a.localeCompare(b,'fr');
 // Une fiche par tour ; le même tour vendu ailleurs devient une offre de plus.
@@ -156,7 +156,7 @@ const connus=new Set(lignes.map(l=>l[1].split('|')[3]));
 for(const a of MAJ.ajouts||[]){if(!a.lien||!BASE[a.lien[0]]||connus.has(a.lien)||!TOURS[a.cat])continue;connus.add(a.lien);lignes.push([a.cat,[a.nom,a.crea||'',a.prix,a.lien,(a.o||'').replace(/n/g,'')+'n'].join('|'),jours(a.le||MAJ.date)<FRAIS]);if(a.desc)DESC[a.lien]=(a.k||'p')+a.desc}
 const NOMG={'Cartes':'tour de cartes','Pièces':'tour de pièces','Billets':'tour de billets','Mentalisme':'tour de mentalisme','Close-up':'tour de close-up','Livres et vidéos':'livre ou vidéo','Accessoires':'accessoire','Scène et salon':'tour de scène ou de salon','Enfants':'tour pour enfants','Numérique':'tour avec un téléphone','Jeux marqués et de collection':'jeu de cartes'};
 // auto.js : lignes ajoutées par le robot de la version autonome
-const cleLien=u=>/^[cmpn]:/.test(u)?'n:'+u.slice(2):u,normaux=new Set([...connus].map(cleLien));
+const cleLien=u=>/^[cmpn]:/.test(u)?'n:'+u.slice(2):/^t:/.test(u)?'t:'+u.split('/').pop():/^g:tour-magie_\d+_/.test(u)?u.match(/^g:tour-magie_\d+/)[0]:u,normaux=new Set([...connus].map(cleLien));
 for(const [cat,nom,crea,prix,lien,o,le,ef,niv,ang] of AUTO.lignes||[]){if(!BASE[lien[0]]||normaux.has(cleLien(lien))||!TOURS[cat])continue;normaux.add(cleLien(lien));const f=jours(le)<FRAIS;lignes.push([cat,[nom,crea,prix,lien,o+(f?'n':'')].join('|'),f]);DESC[lien]=ef||'g'+(NOMG[cat]||cat.toLowerCase());if(niv||ang)FICHES[lien]={...(niv&&{n:niv}),...(ang&&{a:ang})}}
 MAJ.prix=Object.assign({},MAJ.prix,AUTO.prix);if(AUTO.date>MAJ.date)MAJ.date=AUTO.date;
 Object.assign(FICHES,MAJ.fiches||{});const EP=new Set(AUTO.epuises||MAJ.epuises||[]),DI=new Set(AUTO.disponibles||MAJ.disponibles||[]);
@@ -196,6 +196,12 @@ const SOUS={
 'Livres et vidéos':[['Cartes',/carte/],['Mentalisme',/mentalisme/],['Pièces et billets',/pieces|billet/],['Cordes, élastiques et balles',/corde|elastique|balle|gobelet/],['Théorie et présentation',/construction|presentation/],['Enfants',/enfant/],['Magie générale',/./]]};
 for(const t of all){const x=norm((t.nom+' '+t.desc).replace(/(^|[^\p{L}])dés?(?!\p{L}| à coudre)/giu,'$1dice')).replace(/œ/g,'oe').replace(/[^a-z0-9]+/g,' ');t.sous=SOUS[t.cat]?(SOUS[t.cat].find(([,r])=>r.test(x))||[t.k==='g'?'Effet non précisé':'Autres'])[0]:''}
 // trois étages : grande catégorie, catégorie, sous-catégorie
+// photo : chargée depuis le site de la boutique quand le robot connaît son adresse ; sinon, ou en cas d'échec, le dessin reste visible
+const PH=AUTO.images||{},CDN='https://cdn.shopify.com/s/files/1/0419/0938/7428/';
+const photo=(t,l)=>{for(const x of t.offres){let u=PH[cleLien(x.id)];if(!u)continue;const s=u[0]==='~'||u.startsWith('https://cdn.shopify.com/');u=u.replace('~',CDN);return s?u+'?width='+l:l>300?u.replace(/-\d+x\d+(?=\.\w+$)/,'').replace('/128X90/icone_','/128X90/icone_'):u}return ''};
+const image=t=>{const u=photo(t,200);return u?`<span class="im ph">${dessin(t)}<img src="${esc(u)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>`:dessin(t)};
+document.addEventListener('error',e=>{if(e.target.matches?.('.ph img,.grande img'))(e.target.closest('.grande')||e.target).remove()},true);
+if(Object.keys(PH).length)$('pimg').textContent='Les photos sont affichées depuis le site des boutiques et leur appartiennent, ou appartiennent aux créateurs. Quand il n\'y a pas de photo, un dessin rappelle le type de tour.';
 const NEW='Nouveautés',GRANDS={'Cartes':['Cartes','Jeux marqués et de collection'],'Mentalisme':['Mentalisme','Télékinésie'],'Close-up':['Pièces','Billets','Bagues','Close-up','Numérique'],'Scène et salon':['Scène et salon','Cordes et foulards','Lévitation et fil invisible','Feu et fumée','Liquides et verres','Grandes illusions','Évasion','Halloween et frissons','Enfants'],'Accessoires':['Accessoires'],'Livres et vidéos':['Livres et vidéos']};
 const NOMC={'Cartes':'Tours de cartes','Mentalisme':'Lecture de pensée et prédictions','Close-up':'Petits objets','Numérique':'Téléphone','Scène et salon':'Effets de scène'},nomc=c=>NOMC[c]||c,grandDe=c=>Object.keys(GRANDS).find(g=>GRANDS[g].includes(c));
 const grands=[NEW,...Object.keys(GRANDS)],cats=[NEW,...Object.keys(TOURS)],ids=['q','prix','crea','shop','tri'],PAS=40;let grand='',sous='',cat='',max=PAS,res=[];
@@ -256,7 +262,7 @@ function ouvre(t){
  const ang=F.a?(F.a==='e'?'Peut se faire entouré':'Plutôt de face')+'<small>D\'après la fiche de la boutique.</small>':FACE[t.cat]?(FACE[t.cat]==='e'?'Souvent possible entouré':'Souvent plutôt de face')+'<small>En général pour ce genre de tour. À vérifier dans une review.</small>':rien;
  const freres=t.crea?all.filter(x=>x!==t&&x.crea===t.crea).slice(0,4):[],proches=all.filter(x=>x!==t&&x.cat===t.cat&&!freres.includes(x)&&Math.abs(x.prix-t.prix)<=Math.max(8,t.prix*.25)&&'ep'.includes(x.k||'-')).slice(0,4);
  const sug=l=>`<div class="suite">${l.map(x=>`<button data-o="${x.i}">${image(x)}${esc(x.nom)}</button>`).join('')}</div>`;
- $('fiche').innerHTML=`<div class="haut">${image(t)}<div><h2 id="ftitre">${esc(t.nom)}</h2><p>${t.crea?'Par '+esc(t.crea)+' · ':''}${esc(grandDe(t.cat)===t.cat?t.cat:grandDe(t.cat)+', '+nomc(t.cat).toLowerCase())}${t.sous&&!/^(Autres|Effet non)/.test(t.sous)?', '+esc(t.sous.toLowerCase()):''}${t.neuf?' · Nouveau':''}</p></div><button id="fermer" aria-label="Fermer la fiche">×</button></div><div class="corps">
+ $('fiche').innerHTML=`<div class="haut">${image(t)}<div><h2 id="ftitre">${esc(t.nom)}</h2><p>${t.crea?'Par '+esc(t.crea)+' · ':''}${esc(grandDe(t.cat)===t.cat?t.cat:grandDe(t.cat)+', '+nomc(t.cat).toLowerCase())}${t.sous&&!/^(Autres|Effet non)/.test(t.sous)?', '+esc(t.sous.toLowerCase()):''}${t.neuf?' · Nouveau':''}</p></div><button id="fermer" aria-label="Fermer la fiche">×</button></div><div class="corps">${photo(t,700)?`<figure class="grande"><img src="${esc(photo(t,700))}" alt="Photo de ${esc(t.nom)}" referrerpolicy="no-referrer"><figcaption>Photo : ${esc(t.offres.find(x=>PH[cleLien(x.id)]).shop)}</figcaption></figure>`:''}
  <h3 style="margin-top:0">${t.k==='a'?'À quoi ça sert':t.k==='c'?'Ce que c\'est':t.k==='p'?'Effet probable':t.k==='g'?'Genre':'Ce que voit le public'}</h3><p>${esc(F.t||t.desc)}</p>${objet||!EXPL[t.cat]?'':`<p>${EXPL[t.cat]}</p>`}
  <div class="liens"><a class="plein" href="${esc(F.v||yt(q+(objet?' magic':' magic trick')))}" target="_blank" rel="noopener">${F.v?'Voir la vidéo de démo':'Chercher la vidéo'}</a><a href="${esc(yt(q+' magic review'))}" target="_blank" rel="noopener">Chercher une review</a></div>
  <p class="aide">${F.v?'La vidéo s\'ouvre dans un nouvel onglet.':'La recherche YouTube s\'ouvre dans un nouvel onglet. La page du vendeur contient souvent aussi une vidéo.'}</p>

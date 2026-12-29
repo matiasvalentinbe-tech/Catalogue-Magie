@@ -8,12 +8,19 @@ const BOUTIQUES=[
  {nom:'Magic Dream',type:'shopify',p:'n',base:'https://magicdream.fr',rayons:['tours-de-magie','cartes','mentalisme','pieces','billets','street-magic','digital','halloween']},
  {nom:'Climax',type:'woo',p:'k',base:'https://magie-climax.com'},
  {nom:'Abracadabreizh',type:'woo',p:'a',base:'https://abracadabreizh.com'},
+ {nom:'Magica Planet',type:'html',p:'g',base:'https://www.magicaplanet.com',pause:10000,lien:/(?:https?:\/\/(?:www\.)?magicaplanet\.com)?\/?(tour-magie_\d+_[^"'#?\s]+?\.html)/,
+  listes:[{neuf:true,pages:Array.from({length:9},(_,i)=>`/nouveaute-magie_${(i+1)*10}.html`)}]},
+ {nom:'Marchand de Trucs',type:'html',p:'t',base:'https://www.marchanddetrucs.com',lien:/(?:https?:\/\/(?:www\.)?marchand?detrucs\.com)?\/magasin-de-magie\/([^"'#?\s]+?\.html)/,
+  listes:[{neuf:true,pages:Array.from({length:6},(_,i)=>`/magasin-de-magie/nouveautes/${i?i+1+'/':''}`)},...['mentalisme','close-up-et-micromagie','magie-scene-et-salon'].map(r=>({pages:Array.from({length:60},(_,i)=>`/magasin-de-magie/${r}/${i?i+1+'/':''}`)}))]},
 ];
+// rayons de Magica Planet, d'après le numéro dans l'adresse
+const RAYG={2:'casse tete',3:'accessoire',4:'pieces billet',5:'cartes',6:'close up',7:'close up',8:'mentalisme',9:'scene salon',11:'colombe',14:'livre',15:'gag',18:'coffret',20:'enfant',22:'cartes collection'};
+const LIMITE=+(process.env.MINUTES_PAR_BOUTIQUE||9)*60000,tard=b=>Date.now()-(b.debut||Date.now())>LIMITE; // au-delà, on garde ce qui est lu
 const dors=ms=>new Promise(r=>setTimeout(r,ms));
 const lis=(f,v)=>{try{return new Function(fs.readFileSync(f,'utf8')+`;return typeof ${v}==='undefined'?{}:${v}`)()}catch{return {}}};
 const TOURS=lis('tours.js','TOURS'),MAJ=lis('semaine.js','MAJ'),AV=lis('auto.js','AUTO');
 const jour=new Date().toISOString().slice(0,10);
-const cle=u=>/^[cmpn]:/.test(u)?'n:'+u.slice(2):u;
+const cle=u=>/^[cmpn]:/.test(u)?'n:'+u.slice(2):/^t:/.test(u)?'t:'+u.split('/').pop():/^g:tour-magie_\d+_/.test(u)?u.match(/^g:tour-magie_\d+/)[0]:u;
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const texte=s=>String(s??'').replace(/<[^>]*>/g,'').replace(/&#(\d+);/g,(_,n)=>String.fromCodePoint(+n)).replace(/&#x([0-9a-f]+);/gi,(_,n)=>String.fromCodePoint(parseInt(n,16))).replace(/&(amp|quot|lt|gt|nbsp|apos);/g,(_,n)=>({amp:'&',quot:'"',lt:'<',gt:'>',nbsp:' ',apos:"'"}[n])).replace(/[\r\n|`\\]|\$\{/g,' ').replace(/\s+/g,' ').trim();
 // catégorie d'après les mots du nom et les rayons de la boutique ; la première règle gagne
@@ -21,7 +28,7 @@ const REGLES=[
  [null,/puzzle|jigsaw|congres|full pass|t ?shirt|\bmug\b|gift ?card|carte cadeau|bon d achat|poster|stage de magie|casse tete|\bdoves?\b|colombe|rabbit box|farces?\b|\bgag\b|\bprank|shock(ing)? (pen|lighter|slot)|whoopee|fart|coffret|starter|magic set\b|beginner|debutant|mallette de \d|\d+ tours\b/],
  ['Jeux marqués et de collection',/playing cards|jeux? de cartes de collection|cartes collection|marked deck|jeu marque|cardistry|tally ho|limited edition.*(deck|cards)/],
  ['Livres et vidéos',/\blivres?\b|\bbooks?\b(?! ?test)|\bdvds?\b|ebook|video download|download|telechargement|lecture|conference|volume \d|vol \d/],
- ['Accessoires',/recharge|refill|thumb tip|faux pouce|\bfp\b|close up pad|tapis|squeaker|couineur|fanning|invisible thread|elastic thread|card guard|carry|wax\b|cire|aimant|magnet(s|ic ring)|shell\b|coquille|consommable|ballooning|balloons? (pack|bag)|qualatex|sempertex|rope \(|silk \d|foulard \d|sponge balls? /],
+ ['Accessoires',/recharge|refill|thumb tip|faux pouce|\bfp\b|close up pad|tapis|squeaker|couineur|fanning|invisible thread|elastic thread|card guard|etuis? (de protection|plastique)|carry|wax\b|cire|aimant|magnet(s|ic ring)|shell\b|coquille|consommable|ballooning|balloons? (pack|bag)|qualatex|sempertex|rope \(|silk \d|foulard \d|sponge balls? /],
  ['Évasion',/escape(?! room)|menott|handcuff|straitjacket|camisole|chaines? houdini/],
  ['Grandes illusions',/grandes? illusions?|illusion plans|guillotine|sword (box|thru)|asrah/],
  ['Halloween et frissons',/halloween|zombie|ghost|voodoo|vaudou|haunted|spirit|skull|horror/],
@@ -86,6 +93,8 @@ const CARTE=/^(Cartes|Mentalisme)$/,EFFETS=[
  [/^Scène/,/snow|neige/,'De la neige jaillit des mains du magicien.'],
  [/^Scène/,/production|appear|appar/,'Des objets sortent d\'un endroit montré vide.'],
 ];
+// adresse de la photo chez la boutique : elle est affichée depuis son site, jamais copiée ici
+const CDN='https://cdn.shopify.com/s/files/1/0419/0938/7428/',photo=u=>{try{const x=new URL(u);return x.protocol==='https:'&&/(^|\.)(cdn\.shopify\.com|magie-climax\.com|abracadabreizh\.com|magicaplanet\.com|marchanddetrucs\.com)$/.test(x.hostname)?x.href.split('?')[0].replace(CDN,'~'):''}catch{return ''}};
 const net=s=>' '+norm(texte(s)).replace(/[^a-z0-9]+/g,' ')+' ';
 function devine(cat,nom,fiche){const a=net(nom),b=net(fiche),nb=r=>(b.match(new RegExp(r.source,'g'))||[]).length;
  const e=EFFETS.find(([c,r])=>c.test(cat)&&r.test(a))||EFFETS.find(([c,r])=>c.test(cat)&&r.source!=='.'&&nb(r)>1);
@@ -103,7 +112,7 @@ function decoupe(t,vendeur=''){t=texte(t).replace(/\s*\|\s*/g,' ').replace(/\s*\
 async function appel(b,chemin){
  const url=(test?`${test}/${b.p}`:b.base)+chemin;
  for(let i=0;i<4;i++){
-  const c=new AbortController(),h=setTimeout(()=>c.abort(),45000);
+  const c=new AbortController(),h=setTimeout(()=>c.abort(),60000);
   try{const r=await fetch(url,{headers:{'user-agent':AGENT,accept:'application/json'},signal:c.signal});
    if(r.ok)return {j:await r.json(),t:+r.headers.get('x-wp-totalpages')||0};
    if([401,403,404].includes(r.status))throw Object.assign(new Error('refus '+r.status),{stop:true});
@@ -118,8 +127,41 @@ async function permis(b,chemin){
   const ok=v=>new RegExp('^'+v.replace(/[.+?^{}()|[\]\\]/g,'\\$&').replace(/\*/g,'.*').replace(/\\?\$$/,'$')).test(chemin);
   const m=regles.filter(x=>ok(x[1])).sort((a,b)=>b[1].length-a[1].length||(a[0]==='allow'?-1:1))[0];return !m||m[0]==='allow';
  }catch{return false}}
+async function pageHtml(b,chemin){
+ for(let i=0;i<3;i++){const c=new AbortController(),h=setTimeout(()=>c.abort(),45000);
+  try{const r=await fetch((test?`${test}/${b.p}`:b.base)+chemin,{headers:{'user-agent':AGENT,accept:'text/html'},signal:c.signal});
+   if(!r.ok)throw Object.assign(new Error('refus '+r.status),{stop:r.status<500&&r.status!==429});
+   const o=Buffer.from(await r.arrayBuffer()),cs=(r.headers.get('content-type')||'').match(/charset=([\w-]+)/i)?.[1]||o.toString('latin1').match(/<meta[^>]+charset=["']?([\w-]+)/i)?.[1]||'utf-8';
+   return new TextDecoder(cs).decode(o);
+  }catch(e){if(e.stop||i===2)throw e;await dors(5000*(i+1))}finally{clearTimeout(h)}}}
+// lit une page de liste : un bloc va du premier lien d'un produit jusqu'au produit suivant
+function blocs(b,html){
+ html=html.replace(/<(script|style|noscript)\b[\s\S]*?<\/\1>|<!--[\s\S]*?-->/gi,' ');
+ const r=new RegExp(`href=["']${b.lien.source}[^"']*["']`,'gi'),pos=[];let m;while(m=r.exec(html)){const d=html.lastIndexOf('<',m.index);if(!pos.length||pos.at(-1)[1]!==m[1])pos.push([d,m[1]])}
+ return pos.map(([d,l],i)=>{const h=html.slice(d,Math.min(pos[i+1]?.[0]??html.length,d+6000)),noms=[];
+  for(const a of h.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi))if(b.lien.test(a[1])&&a[1].includes(l)){const t=texte(a[2]);if(t)noms.push(t)}
+  const tt=texte(h.replace(/<\/?(del|s|strike)\b[^>]*>/gi,' ')).replace(/&euro;|&#8364;/g,'€'),px=[...tt.matchAll(/(\d[\d ]*(?:[.,]\d{1,2})?)\s*€/g)].map(x=>+x[1].replace(/ /g,'').replace(',','.')).filter(x=>x>0);
+  const im=[...h.matchAll(/<img\b[^>]*?\b(?:data-src|src)=["']([^"']+)["']/gi)].map(x=>x[1]).find(x=>/images\/prod(uits)?\//.test(x));
+  const cr=b.p==='g'?texte(h.match(/<a\b[^>]*href=["'][^"']*\/?m\d+_[^"']*["'][^>]*>([\s\S]*?)<\/a>/i)?.[1]).replace(/^\(|\)$/g,''):'';
+  return {l,nom:noms.filter(x=>!/^(voir|detail|détail|acheter|ajouter|en savoir)/i.test(x)).sort((x,y)=>x.length-y.length).at(-1)||'',prix:px.length?Math.min(...px):0,img:im?new URL(im,b.base+'/').href:'',cr,r:/rupture|épuisé|indisponible/i.test(tt),tt}})}
+async function collecteHtml(b){
+ const vus2=new Map();let lues=0;
+ for(const g of b.listes){let vide=0;for(const ch of g.pages){
+  if(tard(b)){console.log(`${b.nom} : temps écoulé`);break}
+  if(!await permisCache(b,ch))throw new Error('robots.txt interdit la lecture, ou ne répond pas');
+  let html;try{html=await pageHtml(b,ch)}catch(e){console.log(`${b.nom} ${ch} : ${e.message}`);await dors(b.pause||PAUSE);if(g.neuf&&++vide<3)continue;break}
+  lues++;let n=0,sans=0;for(const x of blocs(b,html)){const k=cle(b.p+':'+x.l);if(!x.nom||!x.prix){sans++;continue}if(vus2.has(k))continue;n++;
+   const seg=x.l.split('/').pop().replace(/\.html$/,''),sn=norm(x.nom).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');let [nom,crea]=decoupe(x.nom);
+   if(x.cr)crea=x.cr;else if(b.p==='t'&&!crea&&seg.endsWith('-'+sn)){const a=seg.slice(0,-sn.length-1);if(!/\d/.test(a)&&a.split('-').length<=4)crea=a.split('-').map(w=>w[0]?.toUpperCase()+w.slice(1)).join(' ')}
+   const num=b.p==='g'&&x.l.match(/^tour-magie_\d+_(\d+)_/)?.[1];
+   vus2.set(k,{nom,crea,prix:x.prix,lien:b.p+':'+x.l,o:x.r?'r':'',rayons:num?RAYG[num]||'':x.l.replace(/[-/]/g,' '),le:'',nv:!!g.neuf,fiche:x.tt,img:photo(x.img)})}
+  console.log(`${b.nom} ${ch} : ${n} nouveaux articles, ${sans} illisibles, ${html.length} caractères`);
+  if(!n&&(!g.neuf||++vide>=3))break;await dors(test?PAUSE:Math.max(PAUSE,b.pause||0))}}
+ if(!vus2.size)throw new Error('aucun article reconnu');b.partiel=true;return [...vus2.values()]}
+const rob=new Map();async function permisCache(b,ch){const k=b.p+ch.replace(/\d+/g,'#');if(!rob.has(k))rob.set(k,await permis(b,ch));return rob.get(k)}
 async function collecte(b){
- if(b.rayons){const tout=new Map();let ok=0;for(const r of b.rayons)try{for(const x of await collecte({...b,rayons:null,chemin:`/collections/${r}/products.json`}))if(!tout.has(x.lien))tout.set(x.lien,x);ok++}catch(e){console.log(`${b.nom}, rayon ${r} : ${e.message}`);b.partiel=true}
+ if(b.type==='html')return collecteHtml(b);
+ if(b.rayons){const tout=new Map();let ok=0;for(const r of b.rayons)try{if(tard(b)){b.partiel=true;break}for(const x of await collecte({...b,rayons:null,mere:b,chemin:`/collections/${r}/products.json`}))if(!tout.has(x.lien))tout.set(x.lien,x);ok++}catch(e){console.log(`${b.nom}, rayon ${r} : ${e.message}`);b.partiel=true}
   if(!ok)throw new Error('aucun rayon lisible');return [...tout.values()]}
  const out=[];
  for(let p=1;p<=MAX;p++){
@@ -128,11 +170,12 @@ async function collecte(b){
   const {j,t}=await appel(b,chemin);const l=b.type==='shopify'?j.products:j;if(!Array.isArray(l))throw new Error('format inattendu');
   for(const x of l){
    if(b.type==='shopify'){const prix=x.variants.map(v=>+v.price).filter(v=>v>=0),mi=Math.min(...prix);if(!prix.length)continue;
-    const [nom,crea]=decoupe(x.title,x.vendor);out.push({nom,crea,prix:mi,lien:'n:'+x.handle,o:(x.variants.some(v=>v.available)?'':'r')+(Math.max(...prix)>mi?'d':''),rayons:[x.product_type,...(x.tags||[])].join(' '),le:(x.published_at||'').slice(0,10),fiche:x.body_html||''})}
+    const [nom,crea]=decoupe(x.title,x.vendor);out.push({nom,crea,prix:mi,lien:'n:'+x.handle,o:(x.variants.some(v=>v.available)?'':'r')+(Math.max(...prix)>mi?'d':''),rayons:[x.product_type,...(x.tags||[])].join(' '),le:(x.published_at||'').slice(0,10),fiche:x.body_html||'',img:photo(x.images?.[0]?.src)})}
    else{const pr=x.prices||{},prix=+(pr.price_range?.min_amount??pr.price)/10**(pr.currency_minor_unit??2),slug=decodeURIComponent((x.permalink||'').split('?')[0].replace(/\/$/,'').split('/').pop());if(!(prix>0)||!slug||(pr.currency_code&&pr.currency_code!=='EUR'))continue;
-    const [nom,crea]=decoupe(x.name);out.push({nom,crea,prix,lien:b.p+':'+slug,o:(x.is_in_stock===false?'r':'')+(pr.price_range?'d':''),rayons:(x.categories||[]).map(c=>texte(c.name)).join(' '),le:'',fiche:(x.short_description||'')+' '+(x.description||'')})}
+    const [nom,crea]=decoupe(x.name);out.push({nom,crea,prix,lien:b.p+':'+slug,o:(x.is_in_stock===false?'r':'')+(pr.price_range?'d':''),rayons:(x.categories||[]).map(c=>texte(c.name)).join(' '),le:'',fiche:(x.short_description||'')+' '+(x.description||''),img:photo(x.images?.[0]?.thumbnail||x.images?.[0]?.src)})}
   }
   console.log(`${b.nom} : page ${p}, ${out.length} articles`);
+  if(tard(b)){(b.mere||b).partiel=true;console.log(`${b.nom} : temps écoulé, la suite au prochain passage`);break}
   if(!l.length||(t?p>=t:l.length<(b.type==='shopify'?250:100)))break;await dors(PAUSE)}
  return out}
 const base=new Map();for(const c in TOURS)for(const l of TOURS[c].split('\n')){const f=l.split('|');if(f[3])base.set(cle(f[3]),{lien:f[3],prix:+f[2],o:f[4]||''})}
@@ -140,16 +183,17 @@ for(const a of MAJ.ajouts||[])base.set(cle(a.lien),{lien:a.lien,prix:a.prix,o:a.
 const vus=new Map((AV.lignes||[]).map(l=>[l[4],l])),lignes=new Map(),prix={...AV.prix},ep=new Set([...(MAJ.epuises||[]),...(AV.epuises||[])]),di=new Set([...(MAJ.disponibles||[]),...(AV.disponibles||[])]);
 const baisses={...AV.baisses},recents=j=>(Date.now()-new Date(j))/864e5<30;for(const k in baisses)if(!recents(baisses[k][1]))delete baisses[k];
 const bouge=(lien,a,n)=>{if(n<a-.004)baisses[lien]=[baisses[lien]?.[0]>a?baisses[lien][0]:a,jour];else if(n>a+.004)delete baisses[lien]};
-const dates={...AV.dates},rapport=[];let reussites=0;
+const dates={...AV.dates},images={...AV.images},rapport=[];let reussites=0;
 for(const b of BOUTIQUES){
  const avant=[...vus.values()].filter(l=>l[4][0]===b.p);
- try{const l=await collecte(b);if(l.length<Math.max(1,avant.length*.5))throw new Error(`seulement ${l.length} articles, anciennes données gardées`);
+ try{b.debut=Date.now();const l=await collecte(b);if(b.type!=='html'&&!b.partiel&&l.length<Math.max(1,avant.length*.5))throw new Error(`seulement ${l.length} articles, anciennes données gardées`);
   let neufs=0;reussites++;const fam=new Set();
   for(const x of l){const k=cle(x.lien),d=base.get(k);
+   if(x.img)images[k]=x.img;
    if(d){if(x.le)dates[d.lien]=x.le;if(AV.date)bouge(d.lien,AV.prix?.[d.lien]??d.prix,x.prix);if(Math.abs(x.prix-d.prix)>.004)prix[d.lien]=x.prix;else delete prix[d.lien];const r=x.o.includes('r');ep.delete(d.lien);di.delete(d.lien);if(r&&!d.o.includes('r'))ep.add(d.lien);if(!r&&d.o.includes('r'))di.add(d.lien);continue}
    const cat=classe(x.nom,x.rayons);if(!cat||!TOURS[cat]||!x.nom)continue;const anc=vus.get(x.lien);const fa=famille(x);if(fam.has(fa))continue;fam.add(fa);if(!anc)neufs++;else bouge(x.lien,anc[3],x.prix);
    
-   lignes.set(x.lien,[cat,x.nom,x.crea,x.prix,x.lien,x.o,x.le||anc?.[6]||(avant.length?jour:'2020-01-01'),...devine(cat,x.nom,x.fiche)])}
+   lignes.set(x.lien,[cat,x.nom,x.crea,x.prix,x.lien,x.o,x.le||anc?.[6]||(avant.length||x.nv?jour:'2020-01-01'),...devine(cat,x.nom,x.fiche)])}
   if(b.partiel)for(const l of avant)if(!lignes.has(l[4]))lignes.set(l[4],l);
   rapport.push(`${b.nom} : ${l.length} articles lus, ${neufs} ajoutés`);
  }catch(e){for(const l of avant)lignes.set(l[4],l);rapport.push(`${b.nom} : échec (${e.message}), anciennes données gardées`)}
@@ -157,5 +201,5 @@ for(const b of BOUTIQUES){
 console.log(rapport.join('\n'));
 if(process.env.GITHUB_STEP_SUMMARY)fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,rapport.map(l=>'- '+l).join('\n')+'\n');
 if(!reussites){console.error('Aucune boutique lue : rien n\'est modifié.');process.exit(1)}
-const J=JSON.stringify,s=`// Écrit par collecte.mjs. Ne pas modifier à la main.\n// lignes : [catégorie, nom, créateur ou marque, prix, lien, options, date, effet probable, niveau, angle]\nconst AUTO={\n"date":${J(jour)},\n"prix":${J(prix)},\n"epuises":${J([...ep])},\n"disponibles":${J([...di])},\n"baisses":${J(baisses)},\n"dates":${J(dates)},\n"lignes":[\n${[...lignes.values()].map(l=>J(l)).join(',\n')}\n]};\n`;
+const J=JSON.stringify,s=`// Écrit par collecte.mjs. Ne pas modifier à la main.\n// lignes : [catégorie, nom, créateur ou marque, prix, lien, options, date, effet probable, niveau, angle]\nconst AUTO={\n"date":${J(jour)},\n"prix":${J(prix)},\n"epuises":${J([...ep])},\n"disponibles":${J([...di])},\n"baisses":${J(baisses)},\n"dates":${J(dates)},\n"images":${J(images)},\n"lignes":[\n${[...lignes.values()].map(l=>J(l)).join(',\n')}\n]};\n`;
 fs.writeFileSync('auto.js.tmp',s);fs.renameSync('auto.js.tmp','auto.js');console.log(lignes.size+' articles ajoutés au catalogue de base');

@@ -120,5 +120,5 @@ function motif(t,h){const n=t.nom.toLowerCase().normalize('NFD').replace(/[\u030
  if(t.cat==='Numérique')return /^qr/.test(n)?'qr':'telephone';
  for(const [m,x] of REGLES)if(x.test(n))return m;
  const a=PAR[t.cat]||['magie'];return a[h%a.length]}
-function image(t){let h=7;for(const c of t.nom+t.url)h=(h*31+c.charCodeAt())>>>0;h=(h^h>>>13)>>>0;
+function dessin(t){let h=7;for(const c of t.nom+t.url)h=(h*31+c.charCodeAt())>>>0;h=(h^h>>>13)>>>0;
  return `<svg class="im" viewBox="0 0 56 56" aria-hidden="true">${r(0,0,56,56,FONDS[(h>>>5)%6],9)}${M[motif(t,h)](h%997)}</svg>`}

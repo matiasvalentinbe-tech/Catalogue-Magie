@@ -15,11 +15,11 @@ Ensuite, tout se fait seul chaque lundi. Pour lancer une mise à jour à la main
 
 ## À savoir
 
-- Le robot lit huit rayons de Magic Dream et tout le catalogue de Climax et d'Abracadabreizh. Il signale les baisses de prix pendant 30 jours. Il écarte les farces, les casse-tête, les coffrets pour débutants et les tours avec colombes.
+- Le robot lit huit rayons de Magic Dream et tout le catalogue de Climax et d'Abracadabreizh. Il lit aussi les nouveautés de Magica Planet, et les nouveautés, le mentalisme, le close-up et la scène de Marchand de Trucs. Il passe 9 minutes au maximum sur chaque boutique. Il signale les baisses de prix pendant 30 jours. Il écarte les farces, les casse-tête, les coffrets pour débutants et les tours avec colombes.
 - Le site est visible par toute personne qui a l'adresse.
-- Le robot garde seulement les faits : nom, marque, prix, stock et lien. Il ne copie ni les textes ni les photos des boutiques. Pour les tours qu'il ajoute, il choisit une phrase toute faite d'après les mots de la fiche, notée « Effet probable ». Sinon, il indique seulement le genre.
+- Le robot garde seulement les faits : nom, marque, prix, stock et lien. Il ne copie ni les textes ni les photos des boutiques. Les photos affichées sont chargées directement depuis le site de la boutique : elles lui appartiennent, ou appartiennent au créateur du tour. Si une boutique ne le souhaite pas, retire-la de la fonction `photo` dans `collecte.mjs` et vide la ligne « images » de `auto.js`. Pour les tours qu'il ajoute, il choisit une phrase toute faite d'après les mots de la fiche, notée « Effet probable ». Sinon, il indique seulement le genre.
 - Il fait une demande toutes les 2 secondes et s'arrête si le fichier robots.txt d'une boutique l'interdit. Si une boutique te demande d'arrêter, retire sa ligne en haut de `collecte.mjs`. Avant de faire connaître le site à d'autres magiciens, demande l'accord des boutiques.
-- Merlin Magie, Magie en Ligne et Magica Planet n'ont pas de catalogue lisible par ce robot. Leurs prix restent ceux du 29 décembre 2026.
+- Merlin Magie et Magie en Ligne n'ont pas de catalogue lisible par ce robot. Leurs prix restent ceux du 29 décembre 2026.
 - Si une boutique ne répond pas, ses anciennes données sont gardées.
 - Si une boutique change son site, le robot peut échouer pour elle. GitHub t'envoie un e-mail quand toute la mise à jour échoue.
 - Le classement automatique se trompe parfois de catégorie. Les règles sont dans `collecte.mjs`, sous `REGLES`.

@@ -526,6 +526,19 @@ Dream Queen, la dame rêvée|Funtime Magic|8.9|n:dream-queen-dame-revee-funtime-
 The Cartoon Hole|Kyle Purnell|29.9|n:the-cartoon-hole-kyle-purnell|r
 Fan-Tastic Message, ventilateur|Vincenzo Di Fatta|14|n:fan-tastic-message|
 Vegas Visit, cartes et DVD|Joshua Jay|40|n:vegas-visit-joshua-jay-cartes-dvd|
+Ambihole 2.0|Mickael Chatelain|34.5|g:tour-magie_16504_5_26_ambi-hole-20.html|n
+Portal|Mickael Chatelain|32.5|g:tour-magie_16503_5_26_portal.html|n
+My Christmas Tree||9.5|g:tour-magie_15318_5_28_my-christmas-tree.html|n
+Ultimate Bicycle Jumbo 3 Card Monte|Michael Skinner|18|g:tour-magie_16370_9_49_ultimate-bicycle-jumbo-3-card-monte.html|n
+Transpa Vision, Tenyo|Tenyo|17|g:tour-magie_16464_7_44_transpa-vision.html|n
+Sun Deck|Yoan Tanuji|39.5|g:tour-magie_16451_5_27_sun-deck.html|n
+Tree Deck|Yoan Tanuji|39.5|g:tour-magie_16450_5_27_tree-deck.html|n
+Fracture|Rizki Nanda|30|g:tour-magie_16363_5_26_fracture.html|n
+PIC|Mickael Chatelain|31.5|g:tour-magie_15836_5_26_pic.html|n
+6ème Sens|Mickael Chatelain|34.5|g:tour-magie_15841_5_26_6eme-sens.html|n
+Chronocard|Mickael Chatelain|34.5|g:tour-magie_15846_5_26_chronocard.html|n
+Seventh Sense|Astor|24.5|g:tour-magie_15693_5_26_seventh-sense.html|n
+Impact|Rubén Goñi|24.9|t:close-up-et-micromagie/cartes/impact-by-ruben-go-i.html|n
 Find the Queen (Bicycle)||14.9|n:find-the-queen-bicycle
 CardiFly|TrickTok|19.9|n:cardifly
 Le Joker Orchestra|Les Clefs de la Magie|20|n:le-joker-orchestra
@@ -649,6 +662,9 @@ Coin Card|Danny Archer|20|n:coin-card|
 Flying Coins|Marvin's Magic|24|n:flying-coins-les-pieces-voyageuses|
 Dollar and Quarter|Henry Evans|18|n:dollar-and-quarter|
 Mummy Hand|Hanson Chien|39.9|n:mummy-hand-hanson-chien|
+Coin-Centric, Tenyo|Tenyo|16.5|g:tour-magie_16465_7_44_coin-centric.html|n
+Sucker Punch Revolutions|Mark Southworth|49.5|g:tour-magie_16380_7_38_sucker-punch-revolutions.html|n
+Coin Fantasy||119.9|t:close-up-et-micromagie/pieces/coin-fantasy.html|n
 The Key Coin Mystery, TrickStarters|Theory11|24.9|n:trickstarters-the-key-coin-mystery-zach-kind-theory11`,
 "Billets":`Cash Flow||45|b:cash-flow
 Le Stylo à travers le Billet|Les Clefs de la Magie|15|n:le-stylo-a-travers-le-billet-les-clefs-de-la-magie-debutants-magic
@@ -727,7 +743,8 @@ Dollars to Gift Boxes||9.9|n:dollars-to-gift-boxes-des-billets-aux-boites-cadeau
 Misled|Timothy Wenk|28|n:misled-le-crayon-a-travers-le-billet|
 Always Win, toujours gagnant||30|n:always-win-toujours-gagnant|
 Portefeuille à change|Funtime Magic|19.9|n:portefeuille-a-change-funtime-imitation-leather-change-wallet|
-Bankable, version dollar|Eric Stevens|56|k:bankable-us-dollar-eric-stevens|n`,
+Bankable, version dollar|Eric Stevens|56|k:bankable-us-dollar-eric-stevens|n
+No Print|Mickael Chatelain|29.5|g:tour-magie_13660_4_24_no-print.html|n`,
 "Mentalisme":`Taroad|Viki Gong|39.9|m:taroad-viki-gong-amor-magic
 Klever Kut Deck|Ian Adair|7.9|m:klever-kut-deck-ian-adair
 Silky Prediction, la prédiction aux trois foulards|Sreenivas|24.9|m:silky-prediction-funtime-magic
@@ -1123,6 +1140,22 @@ Wire Prediction||18.9|n:wire-prediction-deux-fils|
 Mystère de la momie|Funtime Magic|9.9|n:mystere-de-la-momie-funtime-plastique|
 Seven Eleven Dice, dés||5|n:seven-eleven-dice-sept-ou-onze|
 Street Books, Robin Hood, book test|Josh Zandman|64|k:street-books-robin-hood-josh-zandman|n
+Inversion Board Ultra, PITATA|Pitata|1590|g:tour-magie_16057_8_48_inversion-board-ultra.html|n
+PITATA Photo Prediction|Pitata|735|g:tour-magie_16372_8_48_photo-prediction.html|n
+Spirit Echo, ardoise|Electricks|695|g:tour-magie_16460_8_48_spirit-echo-peek-reveal.html|n
+Revelio|Magic's Express|43.5|g:tour-magie_16490_7_45_revelio.html|n
+Stick Imposter|John Morton|89.5|g:tour-magie_16037_8_48_stick-imposter.html|n
+Sympathy|Astor|36.5|g:tour-magie_15689_8_48_sympathy.html|n
+License Plate Prediction, version française||128.5|g:tour-magie_16260_8_48_license-plate-prediction-version-francaise.html|n
+The Crystal Billet Box, boîte|David Regal|205|g:tour-magie_16385_9_60_the-crystal-billet-box.html|n
+Les Dés Bavards éco||3.5|g:tour-magie_16325_8_48_les-des-bavards-eco.html|n
+Ice Breaker 3, jeu de société|Francis Girola|39.5|g:tour-magie_16172_8_48_ice-breaker-3.html|n
+Ice Breaker 2|Francis Girola|49.5|g:tour-magie_16171_8_48_ice-breaker-2.html|n
+My Forcing Stack|Jordan Victoria|11.5|g:tour-magie_14741_8_48_my-forcing-stack.html|n
+My Forcing Stack|Jordan Victoria|11.5|t:mentalisme/jordan-victoria-my-forcing-stack.html|n
+Forcing Card Pad||12|g:tour-magie_16457_8_48_forcing-card-pad.html|n
+Dark Side|Evgeny Gorlanov et Alex Shishuk|54.9|t:mentalisme/dark-side.html|n
+Magnet O Pro|Henry Harrius|139.9|t:mentalisme/henry-harrius-magnet-o-pro.html|n
 Mind Prediction Board|Apprentice Magic|14.9|n:mind-prediction-board-apprentice-magic
 La Pensée Impossible|Marc Celiandre|12.9|x:mentalisme-pour-debutants/1841-la-pensee-impossible-marc-celiandre.html|?n`,
 "Télékinésie":`Mangle|Christopher J. Smith|64.9|n:mangle-christopher-j-smith|
@@ -1157,7 +1190,10 @@ Impossible Screw, la vis||24.9|n:impossible-screw-la-vis-impossible|
 Bendable Pen, le stylo qui se tord|John Cornelius|25|n:bendable-pen-le-stylo-qui-se-tord|
 Jump!, stylo|John Kennedy|350|n:jump-john-kennedy|
 Key Spirited, clé|Vincenzo Di Fatta|19.9|n:key-spirited-cle-qui-tourne-di-fatta|
-Rising Business Card Case|John Cornelius|17|n:rising-business-card-case|`,
+Rising Business Card Case|John Cornelius|17|n:rising-business-card-case|
+T-Fork, fourchette|Henry Harrius|75|g:tour-magie_16382_8_47_t-fork.html|n
+Telekinetic Boxes|Astor|46.5|g:tour-magie_15694_7_45_telekinetic-boxes.html|n
+La Carte Télécinétique||8.5|g:tour-magie_16319_8_47_la-carte-telecinetique.html|n`,
 "Close-up":`L'Ovni Mystérieux||20|p:voyager-les-clefs-de-la-magie-debutants-magic
 Impossiballoon|Robert Ray|29.9|p:impossiballoon-robert-ray-gray-penguin-magic
 Crystal Pyramid|Tenyo|29.9|p:crystal-pyramid-tenyo-magic-2025
@@ -1458,6 +1494,13 @@ Magic Pocket 4, Biu, mousse|Viki Gong|19.9|n:magic-pocket-4-biu-viki-gong-amor-m
 Key Through Marker, feutre|Alex Latorre|49.9|n:key-through-marker-alex-latorre|r
 Gobelets et balles, plastique|Funtime Magic|4.9|n:gobelets-balles-plastique-funtime-magic|
 Incredible Traffic Light||5|n:incredible-traffic-light-le-feu-tricolore|
+Graphite, crayon|Romuald Barbey|43.5|g:tour-magie_16493_6_graphite.html|n
+Chameleon Dice, Tenyo, dé|Tenyo|16.5|g:tour-magie_16491_7_44_chameleon-dice.html|n
+Cookie Monster|Hanson Chien|48.5|g:tour-magie_16463_7_45_cookie-monster.html|n
+Switch Cup, version cendrier|Jérôme Sauloup|39.5|g:tour-magie_16448_7_38_switch-cup-ash-edition.html|n
+A Sponge Heart Routine, mousse|Goshman|14.5|g:tour-magie_16205_3_16_a-sponge-heart-routine.html|n
+The Flying Thimbles, dés à coudre|Vernet|19.5|g:tour-magie_16090_7_45_the-flying-thimbles.html|n
+Cups and Balls Set, gobelets|Murphy's Magic|29.9|t:close-up-et-micromagie/autres/gobelets-cups-and-balls-set-aluminium-murphy-s-magic.html|n
 Scorpion Moth|Mac King et Peter Studebaker|19.9|n:scorpion-moth-by-mac-king-and-peter-studebaker|
 The Vanishing Car, TrickStarters|Theory11|29.9|n:trickstarters-the-vanishing-car-zach-kind-theory11
 The Conjuring Crayon, TrickStarters|Theory11|24.9|n:trickstarters-the-conjuring-crayon-zach-king-theory11
@@ -1612,6 +1655,9 @@ Cut No Cut Scissors, corde|Bazar de Magia|65|n:cut-no-cut-scissors-bazar-de-magi
 Dice and Rope, dé|Tora Magic|99.9|n:dice-and-rope-tora-magic|
 Penetrating Silk, foulard|Vincenzo Di Fatta|11.9|n:penetrating-silk-foulard-qui-traverse-di-fatta|
 Flashosilk, foulard|Jean Merlin|36|n:flashosilk-le-foulard-dans-le-verre|
+Impossible Cut, corde|TCC|48.5|g:tour-magie_16357_7_45_impossible-cut.html|n
+La Corde Fusion||12|g:tour-magie_16320_9_50_la-corde-fusion.html|n
+Le Foulard qui traverse le ballon||79.5|g:tour-magie_15805_9_60_le-foulard-qui-traverse-le-ballon.html|n
 20th Century Brassiere Eco, foulards||13.5|g:tour-magie_5162_15_88_20th-century-brassiere-eco.html|r
 20th Century Panties, foulards||19.5|g:tour-magie_7612_15_88_20th-century-panties-elegant.html`,
 "Feu et fumée":`Portefeuille en feu, Fire Wallet Professional||29.9|n:portefeuille-en-feu-fire-wallet-professional
@@ -1752,6 +1798,8 @@ Water Suspension, verre||15|n:water-suspension-le-verre-et-le-tube|
 Verre Okito Plus|El Duco|17.9|n:okito-glass-plus-el-duco|
 Foo Can mini, eau, inox|Funtime Magic|39.9|n:foo-can-mini-inox-funtime-magic|
 Foo Can Deluxe, eau|Funtime Magic|59.9|n:foo-can-deluxe-funtime-magic|
+Miracle Wine Bottles, champagne|TCC|199.9|t:magie-scene-et-salon/miracle-wine-bottles-version-champagne.html|n
+Ancient Chinese Water Bowl 2.0, eau||85|t:magie-scene-et-salon/ancient-chinese-water-bowl-2-0.html|n
 Apparition et disparition de liquide Pro||9.5|g:tour-magie_8972_15_84_apparition-disparition-de-liquide-pro.html|r`,
 "Scène et salon":`Pop Money|Tora Magic|30|b:pop-money-by-tora-magic
 Les Anneaux Chinois chromés, 30 cm||70|b:les-anneaux-chinois-chromé-30cm|r
@@ -1902,6 +1950,13 @@ Anneaux chinois, set de 8|Funtime Magic|49.9|n:anneaux-chinois-funtime-8-anneaux
 Production Clocks, six réveils|Vincenzo Di Fatta|50|n:production-clocks-six-reveils-a-apparition|
 Sweet Candy Vase, grand|Vincenzo Di Fatta|35.9|n:sweet-candy-vase-grand-difatta|
 L'éventail qui se casse||10|n:l-eventail-qui-se-casse|
+Baguette en bouquets, fleurs||29.5|g:tour-magie_16496_9_55_baguette-en-bouquets.html|n
+Ether Light|Alan et Zazza|68.5|g:tour-magie_16481_9_54_ether-light.html|n
+Pot de roses qui fleurissent, télécommandé, fleurs||235|g:tour-magie_15776_3_9_pot-de-fleurs-qui-fleurissent-roses-telecommande.html|n
+Jolie fleur||98.5|g:tour-magie_5876_9_55_jolie-fleur.html|n
+Passe Passe Wand, baguette||16.5|g:tour-magie_5205_9_60_passe-passe-wand.html|n
+Vase de fleurs en lampe de nuit|Tora Magic|435|g:tour-magie_4787_9_55_flower-vase-to-night-lamp.html|n
+Magic Christmas Wreaths, Noël|Alan Wong|34.9|t:magie-scene-et-salon/alan-wong-magic-christmas-wreaths.html|n
 Chicken Pan simple||21.5|g:tour-magie_11517_11_64_chicken-pan-simple.html|
 Chicken Pan double|Bazar de Magia|38|g:tour-magie_2740_11_64_chicken-pan-double-bazar-de-magia.html|r
 Dove Pan simple|Bazar de Magia|49.5|g:tour-magie_2742_11_64_dove-pan-simple-bazar-de-magia.html|
@@ -2100,7 +2155,12 @@ Toon Balloon|Gustavo Raley|109.9|n:toon-balloon-gustavo-raley-1|
 Melting Rabbit, lapin||119.9|n:melting-rabbit|
 Chick Cake, gâteau en mousse|Goshman|30|n:chick-cake-gateau-d-anniversaire-en-mousse|
 Enchanted Picture, lapin||10|n:enchanted-picture-le-lapin-dans-le-chapeau|
-Papier en chapeau de père Noël, 12|Funtime Magic|19.9|n:papier-dechire-chapeau-pere-noel-funtime|`,
+Papier en chapeau de père Noël, 12|Funtime Magic|19.9|n:papier-dechire-chapeau-pere-noel-funtime|
+Magic Toy, ours|Tora Magic|39.5|g:tour-magie_16135_9_60_magic-toy.html|n
+Teddy Picture Frame, ours|Tora Magic|99.5|g:tour-magie_16331_9_60_teddy-picture-frame.html|n
+Teddy Prediction, ours|Tora Magic|96.5|g:tour-magie_16329_9_60_teddy-prediction.html|n
+Hip Hop Classic|Joshua Kaufmann|89.9|t:close-up-et-micromagie/autres/joshua-kaufmann-hip-hop-classic.html|n
+My Christmas Tree||9.5|t:magie-enfant/my-christmas-tree.html|n`,
 "Numérique":`Hacker|Les French Twins|189|n:hacker-les-french-twins
 Mozaic (application iPhone)|Les French Twins|59.9|n:mozaic-application-les-french-twins
 Distancia|Les French Twins|159|n:distancia|d
@@ -2161,7 +2221,8 @@ Music Madness|Mariano Goni|58|x:tours-de-magie-numerique/900-music-madness-by-ma
 Murder Matching|Damien Vappereau et Marc Celiandre|40|x:tours-de-magie-numerique/1733-murder-matching-by-damien-vappereau-marc-celiandre.html|?
 AnyWeb 2||48.5|g:magie-paranormal_48_mentalisme.html#anyweb-2|
 Akronym + IMF|Yves Doumergue|115|g:magie-paranormal_48_mentalisme.html#akronym-imf|
-iShatter, téléphone|Mathieu Bich|35.1|n:ishatter-mathieu-bich|`,
+iShatter, téléphone|Mathieu Bich|35.1|n:ishatter-mathieu-bich|
+Clockstoppers, application|Calen Morelli|69.5|g:tour-magie_16352_8_48_clockstoppers.html|n`,
 "Accessoires":`Cartes Bicycle face blanche dos blanc||9.9|n:carte-bicycle-face-blanche-dos-blanc
 Credit Card Holder (Bicycle)|Joker Magic|14.9|n:credit-card-holder-bicycle-joker-magic
 Tattoos, tatouage de carte à jouer||9.9|n:tatouage-carte-a-jouer-tattoos
@@ -2326,6 +2387,12 @@ Mini quêteuse|Vincenzo Di Fatta|14.9|n:mini-queteuse-di-fatta|
 Superbag, sac transparent|Bazar de Magia|16|n:superbag-bazar-de-magia|
 Erazed, recharge de 24|Mathieu Bich|25|n:erazed-recharge-de-24-presentations|
 Marqueur vibrant, accessoire Matt+|Magic Dream|60|n:marqueur-vibrant-accessoire-matt-magic-dream|
+T-Fork, recharge de 20 fourchettes|Henry Harrius|36|g:tour-magie_16383_8_47_t-fork-recharge-20-fourchettes.html|n
+Ultra Lite Case, mallette de magicien|JT|85|g:tour-magie_16387_3_19_mallette-de-magicien-ultra-lite-case.html|n
+Télécommande PITATA|Pitata|139.5|g:tour-magie_16043_8_48_telecommande-pitata.html|n
+Coquille demi-dollar Slippery éco||18.5|g:tour-magie_15803_4_20_coquille-demi-dollar-slippery-eco.html|n
+Dés transparents à forcer, set de 9|Iarvel Magic|10.35|g:tour-magie_16225_7_45_set-de-9-des-transparents-a-forcer.html|n
+Balles en mousse Pro, 5 cm, par 4|Goshman|8.5|g:tour-magie_16409_3_16_balles-goshman-pro-2-par-50.html|n
 Tapis de magie professionnel||30|n:tapis|d
 Tapis de close-up VDF, 40 x 27 cm||10.8|x:close-up-/1845-132-tapis-de-close-up-vdf.html|?n
 Digit Moistener|Vernet|19.9|n:digit-moistener-vernet-magic
@@ -2463,7 +2530,23 @@ Bicycle Ozzy Osbourne|Bicycle|16|k:bicycle-ozzy-osbourne-playing-cards-uspcc|rn
 Bicycle Peanuts|Bicycle|13|k:bicycle-peanuts-playing-cards-uspcc|n
 Bicycle Unicorn Pink|Bicycle|13|k:bicycle-unicorn-pink-playing-cards-uspcc|n
 Bicycle Penguin|Bicycle|10|k:bicycle-penguin-playing-cards-uspcc|n
-Bicycle Disney Fantasia|Bicycle|20|k:bicycle-disney-fantasia-playing-cards-uspcc|n?`,
+Bicycle Disney Fantasia|Bicycle|20|k:bicycle-disney-fantasia-playing-cards-uspcc|n?
+My Power Deck +|Jordan Victoria|19.5|g:tour-magie_14499_5_115_my-power-deck-bicycle-maiden.html|n
+Bicycle Éric Antoine, rouge ou bleu|Bicycle|12.95|g:tour-magie_16308_22_100_jeu-bicycle-eric-antoine-rouge.html|n
+Bicycle Ice Dragon|Bicycle|12.5|g:tour-magie_16399_22_100_jeu-bicycle-ice-dragon.html|n
+Bicycle Bourbon Black Label|Bicycle|9.5|g:tour-magie_16401_22_100_jeu-bicycle-bourbon-black-label.html|n
+Bicycle Disney Fantasia|Bicycle|14.5|g:tour-magie_16398_22_100_jeu-bicycle-disney-fantasia.html|n
+Bicycle Neon Yellow Starburst|Bicycle|24.5|g:tour-magie_15876_22_100_jeu-bicycle-neon-yellow-starburst.html|n
+Bicycle Cool Blue Neon|Bicycle|24.5|g:tour-magie_16220_22_100_jeu-bicycle-cool-blue-neon.html|n
+Bicycle Reverse, orange et noir|Bicycle|9.5|g:tour-magie_15069_22_100_jeu-bicycle-reverse-orange-et-noir.html|n
+Bicycle Peanuts 75th|Bicycle|28.5|g:tour-magie_16281_22_100_jeu-bicycle-peanuts-75th.html|n
+Voodoo Standard Edition||19.9|t:close-up-et-micromagie/cartes/jeu-de-cartes-voodoo-standard-edition.html|n
+Fulton's November||19.9|t:cartes-collection/jeu-de-cartes-fulton-s-november.html|n
+Trinity of Night, Demon Hunter||19.9|t:cartes-collection/jeu-de-cartes-trinity-of-night-demon-hunter.html|n
+Trinity of Night, Werewolf||19.9|t:close-up-et-micromagie/jeu-de-cartes-trinity-of-night-werewolf.html|n
+DMC Acorns V1||19.9|t:mentalisme/jeu-de-cartes-dmc-acorns-v1.html|n
+Bicycle White Collar|Johan Stahl|9.9|t:cartes-collection/johan-stahl-jeu-de-cartes-bicycle-white-collar.html|n
+Vegas Diffractor, étui métal||119|t:cartes-collection/lance-t-miller-jeu-de-cartes-vegas-diffractor-gold-etui-metal.html|n`,
 "Livres et vidéos":`Le Very Best Of des tours de cartes E.S.P.|Nick Trost|55|c:le-very-best-des-tours-de-cartes-e-s-p
 My Very Best|Richard Vollmer|65|c:richard-vollmer-my-very-best
 The Very Best Of Paul Gordon|Paul Gordon|60|c:the-very-best-of-paul-gordon
@@ -2634,5 +2717,10 @@ The Unlucky Dice Cheat|Christian Scherer|35|k:the-unlucky-dice-cheat-christian-s
 The Artful Mentalism of Bob Cassidy, vol. 1|Bob Cassidy|87|k:the-artful-mentalism-of-bob-cassidy-v1|n
 The Artful Mentalism of Bob Cassidy, vol. 2|Bob Cassidy|87|k:the-artful-mentalism-of-bob-cassidy-v2|n
 Psychologie de la magie|A. Pailhès et G. Kuhn|80|k:psychologie-de-la-magie-a-pailhes-g-kuhn|n
-Magic as I See It|Joshua Jay|46|k:magic-as-i-see-it-joshua-jay|n`
+Magic as I See It|Joshua Jay|46|k:magic-as-i-see-it-joshua-jay|n
+Du Sang Bleu et des Étoiles|Quentin Metenier|65|g:tour-magie_16175_14_83_du-sang-bleu-et-des-etoiles.html|n
+Life or Death, LorD|Peter Kamp|45|g:tour-magie_15726_14_83_life-or-death-lord.html|n
+Le Florin : pile ou face|Hector Chadwick|50|g:tour-magie_16208_14_82_le-florin-file-ou-passe.html|n
+Psychologie de la magie|A. Pailhès et G. Kuhn|80|g:tour-magie_16317_14_82_psychologie-de-la-magie.html|n
+Outnumbered|John Bannon|40|g:tour-magie_16316_14_75_outnumbered.html|n`
 };
