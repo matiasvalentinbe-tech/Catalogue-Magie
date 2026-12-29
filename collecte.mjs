@@ -11,7 +11,7 @@ const BOUTIQUES=[
  {nom:'Magica Planet',type:'html',p:'g',base:'https://www.magicaplanet.com',pause:10000,lien:/(?:https?:\/\/(?:www\.)?magicaplanet\.com)?\/?(tour-magie_\d+_[^"'#?\s]+?\.html)/,
   listes:[{neuf:true,pages:Array.from({length:9},(_,i)=>`/nouveaute-magie_${(i+1)*10}.html`)}]},
  {nom:'Marchand de Trucs',type:'html',p:'t',base:'https://www.marchanddetrucs.com',lien:/(?:https?:\/\/(?:www\.)?marchand?detrucs\.com)?\/magasin-de-magie\/([^"'#?\s]+?\.html)/,
-  listes:[{neuf:true,pages:Array.from({length:6},(_,i)=>`/magasin-de-magie/nouveautes/${i?i+1+'/':''}`)},...['mentalisme','close-up-et-micromagie','magie-scene-et-salon'].map(r=>({pages:Array.from({length:60},(_,i)=>`/magasin-de-magie/${r}/${i?i+1+'/':''}`)}))]},
+  listes:[{neuf:true,pages:Array.from({length:6},(_,i)=>`/magasin-de-magie/nouveautes/${i?i+1+'/':''}`)},...['mentalisme','magie-scene-et-salon','close-up-et-micromagie'].map(r=>({pages:Array.from({length:150},(_,i)=>`/magasin-de-magie/${r}/${i?i+1+'/':''}`)}))]},
 ];
 // rayons de Magica Planet, d'après le numéro dans l'adresse
 const RAYG={2:'casse tete',3:'accessoire',4:'pieces billet',5:'cartes',6:'close up',7:'close up',8:'mentalisme',9:'scene salon',11:'colombe',14:'livre',15:'gag',18:'coffret',20:'enfant',22:'cartes collection'};
@@ -118,6 +118,7 @@ const famille=x=>net(x.nom).replace(/ (red|blue|black|white|green|yellow|gold|si
 function decoupe(t,vendeur=''){t=texte(t).replace(/\s*\|\s*/g,' ').replace(/\s*[-–]?\s*\b(mixed media|video|ebook|instant)?\s*downloads?\b/gi,'').replace(/\s[-–]\s*$/,'').replace(/\s*\((gimmicks?|dvd|with|avec)[^)]*\)/gi,'').replace(/\s[-–]\s*(trick|dvd|book)\s*$/i,'');
  let m=t.match(/^(.+?)\s+by\s+(.+)$/i)||t.match(/^(.+)\s[–—]\s(.+)$/);
  let nom=m?m[1]:t,crea=m?m[2]:/^(-|magic dream|murphy'?s magic|penguin magic|divers)?$/i.test(vendeur)?'':vendeur;
+ if((nom.match(/\(/g)||[]).length>(nom.match(/\)/g)||[]).length)nom=nom.trim()+')';
  return [nom.trim().slice(0,110),texte(crea).replace(/\s[-–]\s.*$/,'').trim().slice(0,60)]}
 async function appel(b,chemin){
  const url=(test?`${test}/${b.p}`:b.base)+chemin;
@@ -150,7 +151,7 @@ function blocs(b,html){
  const r=new RegExp(`href=["']${b.lien.source}[^"']*["']`,'gi'),pos=[];let m;while(m=r.exec(html)){const d=html.lastIndexOf('<',m.index);if(!pos.length||pos.at(-1)[1]!==m[1])pos.push([d,m[1]])}
  return pos.map(([d,l],i)=>{const h=html.slice(d,Math.min(pos[i+1]?.[0]??html.length,d+6000)),noms=[];
   for(const a of h.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi))if(b.lien.test(a[1])&&a[1].includes(l)){const t=texte(a[2]);if(t)noms.push(t)}
-  const tt=texte(h.replace(/<\/?(del|s|strike)\b[^>]*>/gi,' ')).replace(/&euro;|&#8364;/g,'€'),px=[...tt.matchAll(/(\d[\d ]*(?:[.,]\d{1,2})?)\s*€/g)].map(x=>+x[1].replace(/ /g,'').replace(',','.')).filter(x=>x>0);
+  const tt=texte(h.replace(/<\/?(del|s|strike)\b[^>]*>/gi,' ')).replace(/&euro;|&#8364;/g,'€'),px=[...tt.matchAll(/(?<![\d.,])(\d{1,3}(?: \d{3})+(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?)\s*€/g)].map(x=>+x[1].replace(/ /g,'').replace(',','.')).filter(x=>x>0);
   const im=[...h.matchAll(/<img\b[^>]*?\b(?:data-src|src)=["']([^"']+)["']/gi)].map(x=>x[1]).find(x=>/images\/prod(uits)?\//.test(x));
   const cr=b.p==='g'?texte(h.match(/<a\b[^>]*href=["'][^"']*\/?m\d+_[^"']*["'][^>]*>([\s\S]*?)<\/a>/i)?.[1]).replace(/^\(|\)$/g,''):'';
   return {l,nom:noms.filter(x=>!/^(voir|detail|détail|acheter|ajouter|en savoir)/i.test(x)).sort((x,y)=>x.length-y.length).at(-1)||'',prix:px.length?Math.min(...px):0,img:im?new URL(im,b.base+'/').href:'',cr,r:/rupture|épuisé|indisponible/i.test(tt),tt}})}
@@ -192,10 +193,12 @@ const base=new Map();for(const c in TOURS)for(const l of TOURS[c].split('\n')){c
 for(const a of MAJ.ajouts||[])base.set(cle(a.lien),{lien:a.lien,prix:a.prix,o:a.o||''});
 const vus=new Map((AV.lignes||[]).map(l=>[l[4],l])),lignes=new Map(),prix={...AV.prix},ep=new Set([...(MAJ.epuises||[]),...(AV.epuises||[])]),di=new Set([...(MAJ.disponibles||[]),...(AV.disponibles||[])]);
 const baisses={...AV.baisses},recents=j=>(Date.now()-new Date(j))/864e5<30;for(const k in baisses)if(!recents(baisses[k][1]))delete baisses[k];
-const bouge=(lien,a,n)=>{if(n<a-.004)baisses[lien]=[baisses[lien]?.[0]>a?baisses[lien][0]:a,jour];else if(n>a+.004)delete baisses[lien]};
+const bouge=(lien,a,n)=>{if(n<a*.97)baisses[lien]=[baisses[lien]?.[0]>a?baisses[lien][0]:a,jour];else if(n>a+.004)delete baisses[lien]};
 const dates={...AV.dates},images={...AV.images},rapport=[];let reussites=0;
+const SEULES=(process.env.BOUTIQUES||'').split(',').map(x=>x.trim().toLowerCase()).filter(Boolean);
 for(const b of BOUTIQUES){
  const avant=[...vus.values()].filter(l=>l[4][0]===b.p);
+ if(SEULES.length&&!SEULES.includes(b.nom.toLowerCase())){for(const l of avant)lignes.set(l[4],l);continue}
  try{b.debut=Date.now();const l=await collecte(b);if(b.type!=='html'&&!b.partiel&&l.length<Math.max(1,avant.length*.5))throw new Error(`seulement ${l.length} articles, anciennes données gardées`);
   // contrôle de la monnaie : une boutique peut convertir ses prix selon le pays du robot
   const rap=l.map(x=>{const d=base.get(cle(x.lien));return d&&d.prix>5?x.prix/d.prix:0}).filter(Boolean).sort((x,y)=>x-y),med=rap.length>=30?rap[rap.length>>1]:1;
