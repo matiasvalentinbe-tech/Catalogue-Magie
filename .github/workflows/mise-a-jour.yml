@@ -45,7 +45,7 @@ jobs:
     needs: site
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
-    timeout-minutes: 80
+    timeout-minutes: 170
     environment:
       name: github-pages
       url: ${{ steps.pages.outputs.page_url }}

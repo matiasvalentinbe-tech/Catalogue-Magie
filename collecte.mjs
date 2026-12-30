@@ -4,18 +4,20 @@ import fs from 'node:fs';
 const test=process.env.BASE_TEST||'';                       // sert seulement aux essais
 const PAUSE=+(process.env.PAUSE_MS||2000),MAX=+(process.env.MAX_PAGES||200);
 const AGENT='CatalogueMagiePersonnel/1.0 (mise a jour hebdomadaire)';
+// rayons de Magica Planet : page, numéro, nom ; 25 articles par page
+const MPL=`close-up 38 la-selection|paranormal 48 mentalisme|cartomagie 27 autres-tours|cartomagie 26 tours-bicycle|cartomagie 28 tours-petits-paquets|close-up 45 divers|close-up 44 tenyo|pieces-billets 24 billets|pieces-billets 25 divers|pieces-billets 21 tango-euros|pieces-billets 20 tango-dollar|pieces-billets 23 okito|paranormal 46 levitation|paranormal 47 telekinesie|close-up 39 bagues|close-up 40 foulards|close-up 41 tours-de-mousse|close-up 42 gobelets-bonneteau|close-up 43 laiton|salon-scene 60 divers|salon-scene 49 cartes|salon-scene 50 cordes|salon-scene 51 foulards|salon-scene 53 magie-des-liquides|salon-scene 54 dlite|salon-scene 55 fleurs|salon-scene 56 anneaux-chinois|salon-scene 57 livres-magiques|salon-scene 59 evasion|salon-scene 52 mousse|du-feu 62 tours|du-feu 63 effets|cartomagie 97 jeux-a-forcer|cartomagie 29 jeux-speciaux|cartomagie 115 jeux-marques|livres 75 cartomagie|livres 82 paranormal|livres 76 piecemagie|livres 83 divers|livres 80 magie-sur-scene|accessoires 119 fil-invisible|accessoires 9 fp|accessoires 8 aimants|accessoires 19 divers`.split('|');
 const BOUTIQUES=[
- {nom:'Magic Dream',type:'shopify',p:'n',base:'https://magicdream.fr',rayons:['tours-de-magie','cartes','mentalisme','pieces','billets','street-magic','digital','halloween']},
+ {nom:'Magic Dream',type:'shopify',p:'n',base:'https://magicdream.fr',minutes:28,rayons:['tours-de-magie','close-up','accessoires','foulards','cordes','bagues','electronique','hypnose','elastiques','book-test','feu','grandes-illusions','tenyo','salon-scene','scene','cartes','mentalisme','pieces','billets','street-magic','digital','halloween']},
  {nom:'Climax',type:'woo',p:'k',base:'https://magie-climax.com'},
  {nom:'Abracadabreizh',type:'woo',p:'a',base:'https://abracadabreizh.com'},
- {nom:'Magica Planet',type:'html',p:'g',base:'https://www.magicaplanet.com',pause:10000,lien:/(?:https?:\/\/(?:www\.)?magicaplanet\.com)?\/?(tour-magie_\d+_[^"'#?\s]+?\.html)/,
-  listes:[{neuf:true,pages:Array.from({length:9},(_,i)=>`/nouveaute-magie_${(i+1)*10}.html`)}]},
+ {nom:'Magica Planet',type:'html',p:'g',base:'https://www.magicaplanet.com',pause:10000,minutes:45,lien:/(?:https?:\/\/(?:www\.)?magicaplanet\.com)?\/?(tour-magie_\d+_[^"'#?\s]+?\.html)/,
+  listes:[{neuf:true,pages:Array.from({length:9},(_,i)=>`/nouveaute-magie_${(i+1)*10}.html`)},...MPL.map(x=>{const [r,n,slug]=x.split(' ');return {pages:Array.from({length:20},(_,i)=>i?`/magie-${r}_${i*25}_${n}.html`:`/magie-${r}_${n}_${slug}.html`)}})]},
  {nom:'Marchand de Trucs',type:'html',p:'t',base:'https://www.marchanddetrucs.com',lien:/(?:https?:\/\/(?:www\.)?marchand?detrucs\.com)?\/magasin-de-magie\/([^"'#?\s]+?\.html)/,
-  listes:[{neuf:true,pages:Array.from({length:6},(_,i)=>`/magasin-de-magie/nouveautes/${i?i+1+'/':''}`)},...['mentalisme','magie-scene-et-salon','close-up-et-micromagie'].map(r=>({pages:Array.from({length:150},(_,i)=>`/magasin-de-magie/${r}/${i?i+1+'/':''}`)}))]},
+  listes:[{neuf:true,pages:Array.from({length:6},(_,i)=>`/magasin-de-magie/nouveautes/${i?i+1+'/':''}`)},...['mentalisme','magie-scene-et-salon','magie-enfant','cartes-collection','nos-livres','close-up-et-micromagie'].map(r=>({pages:Array.from({length:150},(_,i)=>`/magasin-de-magie/${r}/${i?i+1+'/':''}`)}))]},
 ];
 // rayons de Magica Planet, d'après le numéro dans l'adresse
 const RAYG={2:'casse tete',3:'accessoire',4:'pieces billet',5:'cartes',6:'close up',7:'close up',8:'mentalisme',9:'scene salon',11:'colombe',14:'livre',15:'gag',18:'coffret',20:'enfant',22:'cartes collection'};
-const LIMITE=+(process.env.MINUTES_PAR_BOUTIQUE||9)*60000,tard=b=>Date.now()-(b.debut||Date.now())>LIMITE; // au-delà, on garde ce qui est lu
+const LIMITE=+(process.env.MINUTES_PAR_BOUTIQUE||9)*60000,tard=b=>Date.now()-(b.debut||Date.now())>(process.env.MINUTES_PAR_BOUTIQUE||!b.minutes?LIMITE:b.minutes*60000); // au-delà, on garde ce qui est lu
 const dors=ms=>new Promise(r=>setTimeout(r,ms));
 const lis=(f,v)=>{try{return new Function(fs.readFileSync(f,'utf8')+`;return typeof ${v}==='undefined'?{}:${v}`)()}catch{return {}}};
 const TOURS=lis('tours.js','TOURS'),MAJ=lis('semaine.js','MAJ'),AV=lis('auto.js','AUTO');
@@ -209,7 +211,7 @@ for(const b of BOUTIQUES){
   for(const x of l){const k=cle(x.lien),d=base.get(k);
    if(x.img)images[k]=x.img;
    if(d){if(x.le)dates[d.lien]=x.le;if(AV.date&&!AV.ancien)bouge(d.lien,AV.prix?.[d.lien]??d.prix,x.prix);if(Math.abs(x.prix-d.prix)>.004)prix[d.lien]=x.prix;else delete prix[d.lien];const r=x.o.includes('r');ep.delete(d.lien);di.delete(d.lien);if(r&&!d.o.includes('r'))ep.add(d.lien);if(!r&&d.o.includes('r'))di.add(d.lien);continue}
-   const cat=classe(x.nom,x.rayons+' '+(/(dvd|download|book|livre)(-|$)/.test(x.lien)?'dvd':''),x.fiche);if(!cat||!TOURS[cat]||!x.nom)continue;const anc=vus.get(x.lien);const fa=famille(x);if(fam.has(fa))continue;fam.add(fa);if(!anc)neufs++;else if(!AV.ancien)bouge(x.lien,anc[3],x.prix);
+   const cat=classe(x.nom,x.rayons+' '+(/(dvd|download|book|livre)(-|$)/.test(x.lien)?'dvd':''),x.fiche);if(!cat||!TOURS[cat]||!x.nom)continue;const anc=vus.get(x.lien);if(!anc&&cat==='Livres et vidéos'&&x.le&&x.le<'2024')continue;const fa=famille(x);if(fam.has(fa))continue;fam.add(fa);if(!anc)neufs++;else if(!AV.ancien)bouge(x.lien,anc[3],x.prix);
    
    lignes.set(x.lien,[cat,x.nom,x.crea,x.prix,x.lien,x.o,x.le||anc?.[6]||((b.type==='html'?x.nv:avant.length)?jour:'2020-01-01'),...devine(cat,x.nom,x.fiche)])}
   if(b.partiel)for(const l of avant)if(!lignes.has(l[4]))lignes.set(l[4],l);
