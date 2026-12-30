@@ -1,4 +1,5 @@
 // Écrit par collecte.mjs. Ne pas modifier à la main.
+// lignes : [catégorie, nom, créateur ou marque, prix, lien, options, date, effet probable, niveau, angle, langue des explications (f, s, d, a)]
 const AUTO={
 "v":2,
 "date":"2026-12-30",
