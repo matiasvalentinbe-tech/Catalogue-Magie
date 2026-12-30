@@ -117,14 +117,15 @@ function devine(cat,nom,fiche){const a=net(nom),b=net(fiche),nb=r=>(b.match(new 
  const niv=!n?'':/deb|fac|beg|easy/.test(n[1])?'Débutant':/int|moy/.test(n[1])?'Intermédiaire':'Avancé';
  const ang=/ (non|pas|not) (\w+ )?(entoure|surrounded) /.test(b)?'f':/ (entoure|surrounded|360 degres|no angles|sans angles?|angle free) /.test(b)?'e':'';
  return [e?'p'+e[2]:'',niv,ang]}
-// langue des explications : f vidéo en français, s sous-titres français, d explications en français sans autre précision, a autre langue seulement, '' non précisé
+// langue des explications : f vidéo en français, s sous-titres français, d explications en français sans autre précision, a en anglais, o autre langue, '' non précisé
 function langue(tags,fiche){const T=norm(tags.join(' | ')),f=norm(texte(String(fiche).replace(/<(br|\/p|\/li|\/div|\/h\d)\b[^>]*>/gi,'. ')));
  if(/\bexp_fr\b/.test(T))return 'f';
  if(/sous[- ]?titr[^.]{0,40}francais/.test(f))return 's';
  if(/\b(pas|non|sans|aucune?)\b[^.]{0,25}(en|in) francais/.test(f))return 'a';
  if(/\b(video|tuto|film)[^.]{0,50}(en|in) francais|(en|in) francais[^.]{0,25}\bvideo/.test(f))return 'f';
  if(/lang_francais/.test(T)||/(explication|instruction|notice|livret|routine)[^.]{0,40}(en|in) francais/.test(f))return 'd';
- if(/lang_\w+/.test(T)||/(en|in) (anglais|english|espagnol|allemand|italien)\b|english (instructions|explanations?)/.test(f))return 'a';
+ if(/lang_(anglais|english)/.test(T)||/(en|in) (anglais|english)\b|english (instructions|explanations?)/.test(f))return 'a';
+ if(/lang_\w+/.test(T)||/(en|in) (espagnol|allemand|italien|spanish|german|italian)\b/.test(f))return 'o';
  return ''}
 const niveauTag=tags=>{const m=norm(tags.join('|')).match(/lvl_([^|]+)/)?.[1]||'';return !m?'':/facile|debut/.test(m)?'Débutant':/moyen|inter/.test(m)?'Intermédiaire':/diffic|avanc|expert|confirm/.test(m)?'Avancé':''};
 // une seule entrée quand seule la couleur ou la taille change
