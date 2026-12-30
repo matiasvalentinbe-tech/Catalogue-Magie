@@ -1,6 +1,7 @@
 // Robot du catalogue : lit les catalogues publics des boutiques et écrit auto.js.
 // Il ne garde que des faits (nom, marque, prix, stock, lien). Il ne copie ni textes, ni photos.
 import fs from 'node:fs';
+import {nettoie} from './propre.mjs';
 const test=process.env.BASE_TEST||'';                       // sert seulement aux essais
 const PAUSE=+(process.env.PAUSE_MS||2000),MAX=+(process.env.MAX_PAGES||200);
 const AGENT='CatalogueMagiePersonnel/1.0 (mise a jour hebdomadaire)';
@@ -239,5 +240,6 @@ for(const b of BOUTIQUES){
 console.log(rapport.join('\n'));
 if(process.env.GITHUB_STEP_SUMMARY)fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,rapport.map(l=>'- '+l).join('\n')+'\n');
 if(!reussites){console.error('Aucune boutique lue : rien n\'est modifié.');process.exit(1)}
+nettoie([...lignes.values()],Object.values(TOURS).flatMap(t=>t.split('\n').map(l=>l.split('|')[1])));
 const J=JSON.stringify,s=`// Écrit par collecte.mjs. Ne pas modifier à la main.\n// lignes : [catégorie, nom, créateur ou marque, prix, lien, options, date, effet probable, niveau, angle, langue des explications (f, s, d, a)]\nconst AUTO={\n"v":2,\n"date":${J(jour)},\n"prix":${J(prix)},\n"epuises":${J([...ep])},\n"disponibles":${J([...di])},\n"baisses":${J(baisses)},\n"dates":${J(dates)},\n"vf":${J(vf)},\n"niv":${J(niv)},\n"images":${J(images)},\n"lignes":[\n${[...lignes.values()].map(l=>J(l)).join(',\n')}\n]};\n`;
 fs.writeFileSync('auto.js.tmp',s);fs.renameSync('auto.js.tmp','auto.js');console.log(lignes.size+' articles ajoutés au catalogue de base');
